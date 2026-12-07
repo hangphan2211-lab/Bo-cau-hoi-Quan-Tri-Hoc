@@ -1,0 +1,3396 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Trắc Nghiệm Quản Trị Học (120 Câu)</title>
+  <meta name="description" content="Nền tảng ôn tập trắc nghiệm Quản trị học gồm đầy đủ 120 câu hỏi chuẩn, hỗ trợ xáo trộn câu hỏi và đáp án, chấm điểm tự động và xem lại chi tiết." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F4F7FB;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-hover: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-main: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --primary: #1E40AF;
+      --primary-light: #2563EB;
+      --primary-bg: #EFF6FF;
+      --primary-border: #93C5FD;
+
+      --success: #059669;
+      --success-bg: #ECFDF5;
+      --success-border: #6EE7B7;
+
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FCA5A5;
+
+      --warning: #D97706;
+      --warning-bg: #FFFBEB;
+      --warning-border: #FCD34D;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --header-h: 68px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0B1120;
+      --bg-card: #131C31;
+      --bg-subtle: #1A2540;
+      --bg-hover: #1E2C4A;
+      --border: #263554;
+      --border-strong: #364B73;
+      --text-main: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      --primary: #60A5FA;
+      --primary-light: #3B82F6;
+      --primary-bg: rgba(59, 130, 246, 0.16);
+      --primary-border: rgba(96, 165, 250, 0.45);
+
+      --success: #34D399;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(52, 211, 153, 0.45);
+
+      --danger: #F87171;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.45);
+
+      --warning: #FBBF24;
+      --warning-bg: rgba(245, 158, 11, 0.15);
+      --warning-border: rgba(251, 191, 36, 0.45);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* ===== HEADER ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1E3A8A, #2563EB);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-text h1 {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .brand-text p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .header-metrics {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .metric-pill svg {
+      width: 16px;
+      height: 16px;
+      color: var(--primary-light);
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .progress-strip {
+      width: 100%;
+      height: 4px;
+      background: var(--bg-hover);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563EB, #10B981);
+      transition: width 0.3s ease;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: #1D4ED8;
+      color: #FFFFFF;
+      border-color: #1D4ED8;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #1E40AF;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-success {
+      background: #059669;
+      color: #FFFFFF;
+      border-color: #059669;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #047857;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: var(--primary-light);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: transparent;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--bg-hover);
+      color: var(--text-main);
+    }
+
+    .btn-icon {
+      padding: 9px;
+      width: 38px;
+      height: 38px;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* ===== CONTROL BAR ===== */
+    .toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      padding: 6px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-card);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--primary-light);
+      color: var(--text-main);
+    }
+
+    .chip.active {
+      background: var(--primary-bg);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .chip.chip-correct.active {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .chip.chip-wrong.active {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    /* ===== RESULT SUMMARY CARD ===== */
+    .result-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+      display: none;
+    }
+
+    .result-card.visible {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .score-showcase {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .score-ring {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: var(--primary-bg);
+      border: 4px solid var(--primary-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .score-ring.excellent { border-color: var(--success); background: var(--success-bg); }
+    .score-ring.good { border-color: #2563EB; background: var(--primary-bg); }
+    .score-ring.average { border-color: var(--warning); background: var(--warning-bg); }
+    .score-ring.low { border-color: var(--danger); background: var(--danger-bg); }
+
+    .score-value {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text-main);
+    }
+
+    .score-scale {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .result-heading h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .result-heading p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat-box .stat-num {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stat-box .stat-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .stat-correct .stat-num { color: var(--success); }
+    .stat-wrong .stat-num { color: var(--danger); }
+    .stat-unanswered .stat-num { color: var(--text-muted); }
+    .stat-accuracy .stat-num { color: var(--primary-light); }
+
+    /* ===== QUESTION CARD ===== */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 86px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .q-card.is-flagged {
+      border-color: var(--warning-border);
+    }
+
+    .q-card.review-correct {
+      border-left: 4px solid var(--success);
+    }
+
+    .q-card.review-wrong {
+      border-left: 4px solid var(--danger);
+    }
+
+    .q-card.review-unanswered {
+      border-left: 4px solid var(--text-muted);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--primary-bg);
+      color: var(--primary);
+    }
+
+    .q-id-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .status-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .status-tag.correct { background: var(--success-bg); color: var(--success); }
+    .status-tag.wrong { background: var(--danger-bg); color: var(--danger); }
+    .status-tag.unanswered { background: var(--bg-hover); color: var(--text-muted); }
+
+    .flag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .flag-btn:hover {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .flag-btn.active {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .flag-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .opt-item:hover:not(.locked) {
+      border-color: var(--primary-light);
+      background: var(--primary-bg);
+    }
+
+    .opt-item.locked {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.15s ease;
+    }
+
+    .opt-text {
+      flex: 1;
+      padding-top: 1px;
+    }
+
+    .opt-marker {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Selected during quiz */
+    .opt-item.selected {
+      border-color: var(--primary-light);
+      background: var(--primary-bg);
+      box-shadow: 0 0 0 1px var(--primary-light);
+    }
+
+    .opt-item.selected .opt-letter {
+      background: var(--primary-light);
+      border-color: var(--primary-light);
+      color: #FFFFFF;
+    }
+
+    /* Review states */
+    .opt-item.opt-correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .opt-item.opt-correct .opt-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFFFF;
+    }
+
+    .opt-item.opt-correct .opt-marker {
+      background: var(--success);
+      color: #FFFFFF;
+    }
+
+    .opt-item.opt-wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .opt-item.opt-wrong .opt-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .opt-item.opt-wrong .opt-marker {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    /* Single-question navigation bar */
+    .focus-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+    }
+
+    .focus-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* ===== SIDEBAR PALETTE ===== */
+    .sidebar {
+      position: sticky;
+      top: calc(var(--header-h) + 20px);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      max-height: calc(100vh - var(--header-h) - 36px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sidebar-header h3 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .palette-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 14px;
+    }
+
+    .palette-grid::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .palette-grid::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 99px;
+    }
+
+    .p-cell {
+      position: relative;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .p-cell:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .p-cell.current {
+      box-shadow: 0 0 0 2px var(--primary-light);
+    }
+
+    .p-cell.answered {
+      background: #1D4ED8;
+      border-color: #1D4ED8;
+      color: #FFFFFF;
+    }
+
+    .p-cell.p-correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFFFF;
+    }
+
+    .p-cell.p-wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .p-cell.flagged::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #F59E0B;
+      border: 1px solid #FFFFFF;
+    }
+
+    .sidebar-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* ===== MODAL ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-box h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .modal-box p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .modal-summary {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-summary-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ===== MOBILE DRAWER ===== */
+    .mobile-palette-btn {
+      display: none;
+    }
+
+    .drawer-close {
+      display: none;
+    }
+
+    .drawer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 190;
+    }
+
+    .drawer-overlay.open {
+      display: block;
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 400;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== SCROLL TO TOP ===== */
+    .scroll-top-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+    }
+
+    .scroll-top-btn.visible {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .container {
+        grid-template-columns: 1fr;
+        padding: 16px 14px 70px;
+      }
+
+      .mobile-palette-btn {
+        display: inline-flex;
+      }
+
+      .drawer-close {
+        display: inline-flex;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        right: -360px;
+        bottom: 0;
+        width: min(340px, 88vw);
+        max-height: 100vh;
+        border-radius: 0;
+        z-index: 200;
+        transition: right 0.25s ease;
+      }
+
+      .sidebar.open {
+        right: 0;
+      }
+
+      .result-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+
+      .brand-text h1 {
+        font-size: 15px;
+      }
+
+      .brand-text p {
+        display: none;
+      }
+
+      .q-card {
+        padding: 16px;
+      }
+
+      .q-text {
+        font-size: 15.5px;
+      }
+
+      .opt-item {
+        padding: 11px 12px;
+        font-size: 14.5px;
+      }
+
+      .result-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .focus-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">QT</div>
+        <div class="brand-text">
+          <h1>Ôn Tập Quản Trị Học</h1>
+          <p>120 câu trắc nghiệm · Xáo trộn câu hỏi &amp; đáp án</p>
+        </div>
+      </div>
+
+      <div class="header-metrics">
+        <div class="metric-pill" title="Tiến độ hoàn thành">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          <span id="headerProgress">0 / 120</span>
+        </div>
+        <div class="metric-pill" title="Thời gian làm bài">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="headerTimer">00:00</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm mobile-palette-btn" id="openPaletteBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          120 câu
+        </button>
+        <button class="btn btn-outline btn-icon" id="themeToggleBtn" type="button" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển chế độ Sáng Tối">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+        <button class="btn btn-outline btn-sm" id="headerShuffleBtn" type="button" title="Tạo lượt làm bài mới và xáo trộn toàn bộ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          Xáo đề mới
+        </button>
+        <button class="btn btn-primary btn-sm" id="headerSubmitBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Nộp bài
+        </button>
+      </div>
+    </div>
+    <div class="progress-strip">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+    <main>
+      <!-- RESULT SUMMARY CARD -->
+      <section class="result-card" id="resultCard" aria-live="polite">
+        <div class="result-top">
+          <div class="score-showcase">
+            <div class="score-ring" id="scoreRing">
+              <span class="score-value" id="scoreTen">0.0</span>
+              <span class="score-scale">Thang 10</span>
+            </div>
+            <div class="result-heading">
+              <h2 id="resultRank">Kết quả bài làm</h2>
+              <p id="resultMessage">Bạn đã hoàn thành bài ôn tập 120 câu Quản trị học.</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="resultRetryBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+              Làm lại &amp; Xáo trộn đề mới
+            </button>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <div class="stat-box stat-correct">
+            <div class="stat-num" id="statCorrect">0</div>
+            <div class="stat-label">Câu đúng</div>
+          </div>
+          <div class="stat-box stat-wrong">
+            <div class="stat-num" id="statWrong">0</div>
+            <div class="stat-label">Câu sai</div>
+          </div>
+          <div class="stat-box stat-unanswered">
+            <div class="stat-num" id="statUnanswered">0</div>
+            <div class="stat-label">Chưa làm</div>
+          </div>
+          <div class="stat-box stat-accuracy">
+            <div class="stat-num" id="statPercent">0%</div>
+            <div class="stat-label">Tỷ lệ đúng</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statTime">00:00</div>
+            <div class="stat-label">Thời gian</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOOLBAR -->
+      <div class="toolbar">
+        <div class="segmented" role="tablist" aria-label="Chế độ hiển thị">
+          <button class="seg-btn active" id="modeListBtn" type="button">Danh sách (120 câu)</button>
+          <button class="seg-btn" id="modeFocusBtn" type="button">Từng câu</button>
+        </div>
+
+        <div class="filter-chips" id="filterChips"></div>
+      </div>
+
+      <!-- QUESTIONS RENDER AREA -->
+      <div class="question-list" id="questionList"></div>
+
+      <!-- FOCUS MODE NAV -->
+      <div class="focus-nav" id="focusNav" style="display:none;">
+        <button class="btn btn-outline" id="prevQBtn" type="button">← Câu trước</button>
+        <span class="focus-hint">Phím tắt: ← / → chuyển câu · A / B / C / D chọn đáp án</span>
+        <button class="btn btn-primary" id="nextQBtn" type="button">Câu tiếp →</button>
+      </div>
+    </main>
+
+    <!-- SIDEBAR PALETTE -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>Bảng câu hỏi (120)</h3>
+        <button class="btn btn-ghost btn-icon drawer-close" id="closePaletteBtn" type="button" aria-label="Đóng bảng câu hỏi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="palette-legend" id="paletteLegend"></div>
+
+      <div class="palette-grid" id="paletteGrid"></div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-primary" id="sidebarSubmitBtn" type="button" style="width:100%;">
+          Nộp bài &amp; Chấm điểm
+        </button>
+        <button class="btn btn-outline" id="sidebarShuffleBtn" type="button" style="width:100%;">
+          Làm lại &amp; Xáo đề mới
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">Xác nhận nộp bài</h3>
+      <p id="modalDesc">Bạn có chắc chắn muốn nộp bài ngay bây giờ?</p>
+      <div class="modal-summary" id="modalSummary"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="modalCancelBtn" type="button">Quay lại</button>
+        <button class="btn btn-primary" id="modalConfirmBtn" type="button">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCROLL TOP & TOAST -->
+  <button class="scroll-top-btn" id="scrollTopBtn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU GỐC 120 CÂU HỎI QUẢN TRỊ HỌC (GIỮ NGUYÊN 100% NỘI DUNG CHUẨN)
+    // =========================================================================
+    const RAW_QUESTIONS = [
+  {
+    "originalIndex": 1,
+    "id": "627360800",
+    "question": "Máy đóng gói bị hỏng, có ba phương án sửa với chi phí và thời gian khác nhau. Trước khi chọn phương án, quản lý cần làm gì?",
+    "options": [
+      "Ưu tiên phương án ít tốn tiền nhất.",
+      "Xác định rõ sự cố và tiêu chí so sánh các phương án.",
+      "Ưu tiên phương án sửa nhanh nhất.",
+      "Chọn phương án được nhiều công nhân đề xuất nhất."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 2,
+    "id": "627360801",
+    "question": "Tỷ lệ sản phẩm lỗi là 6%, vượt mức cho phép 2%. Theo tiến trình kiểm tra, quản lý nên làm gì tiếp theo?",
+    "options": [
+      "Điều chỉnh mục tiêu lên 6% để phù hợp thực tế.",
+      "Tăng số lần đo nhưng chưa cần xác định nguyên nhân.",
+      "Yêu cầu bộ phận sản xuất giảm lỗi mà chưa phân tích số liệu.",
+      "Tìm nguyên nhân chênh lệch và áp dụng biện pháp khắc phục."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 3,
+    "id": "627360802",
+    "question": "Một doanh nghiệp kinh doanh thực phẩm nhận cùng lúc thông tin về quy định ghi nhãn mới trên toàn quốc và việc nhà phân phối lớn yêu cầu giảm thời gian giao hàng. Cách phân loại nào đúng nhất?",
+    "options": [
+      "Cả hai đều là vấn đề về nhân sự nội bộ.",
+      "Quy định ghi nhãn thuộc môi trường pháp luật vĩ mô; yêu cầu nhà phân phối thuộc môi trường vi mô.",
+      "Quy định ghi nhãn thuộc môi trường vi mô; nhà phân phối thuộc môi trường vĩ mô.",
+      "Cả hai đều là vấn đề văn hóa tổ chức."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 4,
+    "id": "627360803",
+    "question": "Nhóm phát triển sản phẩm cần chuyên gia tài chính, kỹ thuật và marketing tham gia một dự án ngắn hạn. Cách tổ chức phù hợp nhất là gì?",
+    "options": [
+      "Thành lập nhóm dự án liên chức năng với đầu mối điều phối.",
+      "Bắt mọi người ngừng nhiệm vụ chuyên môn dài hạn.",
+      "Giao dự án cho người không có chuyên môn liên quan.",
+      "Chỉ để bộ phận kế toán quyết toàn bộ."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 5,
+    "id": "627360804",
+    "question": "Một trung tâm xử lý được số hồ sơ đúng bằng kế hoạch, đồng thời giảm lượng giấy in nhờ dùng biểu mẫu điện tử mà không tăng tỷ lệ sai sót. Nhận định nào phù hợp nhất?",
+    "options": [
+      "Trung tâm đạt mục tiêu và cải thiện việc sử dụng nguồn lực.",
+      "Trung tâm chỉ đạt hiệu suất, chưa thể nói đến mục tiêu.",
+      "Trung tâm giảm chất lượng vì sử dụng ít giấy hơn.",
+      "Không thể xem đây là kết quả quản trị vì công nghệ tự thực hiện."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 6,
+    "id": "627360805",
+    "question": "Một bộ phận chăm sóc khách hàng hiện xử lý 80 yêu cầu mỗi tuần và có khả năng xử lý tối đa 100 yêu cầu/tuần với số nhân viên hiện tại. Mục tiêu nào sau đây phù hợp và có thể thực hiện được?",
+    "options": [
+      "Đạt 150 yêu cầu/tuần ngay từ tuần sau mà không tăng nhân sự.",
+      "Cải thiện chất lượng phục vụ ở mức tốt nhất có thể.",
+      "Đạt 120 yêu cầu/tuần trong tháng tới với nguồn lực hiện có.",
+      "Tăng số yêu cầu hoàn tất từ 80 lên 95/tuần trong hai tháng."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 7,
+    "id": "627360806",
+    "question": "Công ty tổ chức hội chợ ngoài trời. Dự báo có khả năng mưa lớn vào ngày diễn ra, còn địa điểm trong nhà phải đặt trước năm ngày và hủy sẽ mất phí. Kế hoạch phù hợp nhất là gì?",
+    "options": [
+      "Xác định thời điểm ra quyết định dựa trên dự báo và ngưỡng rủi ro, đồng thời chuẩn bị lựa chọn địa điểm dự phòng.",
+      "Chỉ lập một phương án ngoài trời rồi xử lý khi mưa xảy ra.",
+      "Đặt ngay cả hai địa điểm với đầy đủ chi phí dù ngân sách không cho phép.",
+      "Chờ đến sát giờ khai mạc rồi mới hỏi giá địa điểm trong nhà."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 8,
+    "id": "627360807",
+    "question": "Một công ty tổ chức các phòng ban gồm: kinh doanh, kế toán, nhân sự và vận hành. Đây là cách phân chia bộ phận theo tiêu chí nào?",
+    "options": [
+      "Theo sản phẩm.",
+      "Theo khu vực địa lý.",
+      "Theo chức năng.",
+      "Theo khách hàng."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 9,
+    "id": "627360808",
+    "question": "Một nhân viên mới nhiệt tình nhưng chưa biết cách thực hiện công việc. Cách điều hành phù hợp nhất là gì?",
+    "options": [
+      "Hướng dẫn từng bước, theo dõi và phản hồi thường xuyên.",
+      "Giao mục tiêu lớn và để nhân viên tự chọn cách làm.",
+      "Để nhân viên tự xử lý rồi tổng kết khi hết tháng.",
+      "Chỉ can thiệp khi nhân viên mắc lỗi nghiêm trọng."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 10,
+    "id": "627360809",
+    "question": "Doanh nghiệp xây sơ đồ tổ chức nhưng nhân viên không biết ai phê duyệt hợp đồng. Cần làm gì?",
+    "options": [
+      "Làm rõ quyền hạn, trách nhiệm và tuyến báo cáo từng vị trí.",
+      "Bỏ hẳn sơ đồ tổ chức.",
+      "Chỉ ghi chức danh mà không nêu nhiệm vụ.",
+      "Để mỗi người tự quyết mọi hợp đồng."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 11,
+    "id": "627360810",
+    "question": "Trên dây chuyền, cảm biến cảnh báo khi nhiệt độ vượt ngưỡng để công nhân điều chỉnh ngay. Đây là loại kiểm tra nào?",
+    "options": [
+      "Kiểm tra trong quá trình thực hiện.",
+      "Chỉ kiểm tra sau khi giao hàng.",
+      "Kiểm tra trước khi có thiết bị.",
+      "Chỉ kiểm tra kết quả cuối quý."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 12,
+    "id": "627360811",
+    "question": "Khảo sát cho thấy khách hàng ngày càng đặt hàng trực tuyến. Doanh nghiệp nên ưu tiên giải pháp nào?",
+    "options": [
+      "Tăng nhân viên tại quầy bán hàng hiện có.",
+      "Tăng chiết khấu cho đại lý bán hàng truyền thống.",
+      "Tập trung quảng cáo nhưng giữ nguyên cách nhận đơn.",
+      "Điều chỉnh kênh bán và giao hàng theo nhu cầu khách hàng."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 13,
+    "id": "627360812",
+    "question": "Một chuỗi có hai cửa hàng: cửa hàng A bán hàng thiết yếu với nhu cầu ổn định; cửa hàng B bán hàng mùa vụ, nhu cầu thay đổi theo tuần. Phương án quản trị tồn kho nào phù hợp tư duy tình huống?",
+    "options": [
+      "Áp dụng cùng một mức tồn kho cố định cho hai cửa hàng.",
+      "Yêu cầu B giữ tồn kho cao nhất quanh năm vì nhu cầu khó dự báo.",
+      "Không dùng dữ liệu cho A vì thị trường ổn định.",
+      "Áp dụng định mức ổn định cho A và cơ chế cập nhật dự báo linh hoạt cho B."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 14,
+    "id": "627360813",
+    "question": "Cuối quý, quản lý đối chiếu doanh thu thực tế với kế hoạch và dùng kết quả để rút kinh nghiệm cho quý tới. Đây là hình thức kiểm tra nào?",
+    "options": [
+      "Kiểm tra trước khi bắt đầu công việc.",
+      "Kiểm tra khi công việc đang thực hiện.",
+      "Kiểm tra điều kiện đầu vào của hoạt động.",
+      "Kiểm tra sau khi hoàn thành công việc."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 15,
+    "id": "627360814",
+    "question": "Công ty chạy chiến dịch bán hàng trong 6 tuần cần người từ marketing, kho, công nghệ và chăm sóc khách hàng. Các chuyên viên vẫn phải duy trì công việc phòng ban. Để tránh xung đột ưu tiên và chậm tiến độ, phương án tổ chức nào phù hợp nhất?",
+    "options": [
+      "Mỗi phòng tự làm phần việc mà không có người theo dõi tiến độ chung.",
+      "Lập nhóm dự án liên chức năng, thống nhất đầu mối điều phối, nhiệm vụ và tỷ lệ thời gian tham gia.",
+      "Chuyển tất cả nhân sự sang một phòng mới vĩnh viễn sau chiến dịch.",
+      "Giao toàn bộ dự án cho nhân viên marketing dù thiếu thẩm quyền ở kho và công nghệ."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 16,
+    "id": "627360815",
+    "question": "Đầu năm, phòng kinh doanh đặt mục tiêu có ít nhất 95% đơn hàng được giao đúng hẹn. Đây là bước nào trong quá trình kiểm tra của nhà quản trị?",
+    "options": [
+      "Điều chỉnh sai lệch.",
+      "Chấm dứt hoạt động.",
+      "Xác định tiêu chuẩn kiểm tra.",
+      "Thực hiện khen thưởng."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 17,
+    "id": "627360816",
+    "question": "Trong một nhóm có nhân viên đến từ nhiều vùng miền, một số người ít phát biểu trong cuộc họp nhưng thường góp ý qua email. Người quản lý nên làm gì để khuyến khích mọi người đóng góp ý kiến?",
+    "options": [
+      "Cho gửi ý kiến trước cuộc họp và tổ chức thảo luận theo quy tắc chung.",
+      "Chỉ xem ý kiến phát biểu trực tiếp là ý kiến chính thức.",
+      "Hiểu sự im lặng trong cuộc họp là đồng ý với phương án đã nêu.",
+      "Chỉ lấy ý kiến người có thâm niên để họp nhanh hơn."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 18,
+    "id": "627360817",
+    "question": "Bộ phận bán hàng liên tục hứa giao trong một ngày, trong khi kho cần hai ngày để bảo đảm kiểm tra sản phẩm. Hai trưởng bộ phận tranh cãi khiến nhân viên không biết theo cam kết nào. Quản lý cấp trên nên ưu tiên cách xử lý nào?",
+    "options": [
+      "Phê bình cả hai trưởng bộ phận mà không xem quy trình.",
+      "Để bên bán hàng tự quyết vì tiếp xúc trực tiếp khách hàng.",
+      "Thống nhất mức dịch vụ dựa trên năng lực xử lý thực tế và quy trình phê duyệt ngoại lệ.",
+      "Yêu cầu kho luôn giao trong một ngày bất kể chất lượng."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 19,
+    "id": "627360818",
+    "question": "Nhân viên đã hài lòng với thu nhập nhưng muốn được ghi nhận và phát triển nghề nghiệp. Biện pháp động viên nào phù hợp nhất?",
+    "options": [
+      "Tăng thưởng theo số ngày có mặt tại công ty.",
+      "Điều chỉnh nhiệt độ và ánh sáng nơi làm việc.",
+      "Giao công việc có cơ hội phát triển và ghi nhận thành tích.",
+      "Thay đổi lịch nghỉ trưa của cả bộ phận."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 20,
+    "id": "627360819",
+    "question": "Chiến lược của công ty là cạnh tranh bằng giao hàng nhanh. Hoạt động nào là kế hoạch tác nghiệp phù hợp?",
+    "options": [
+      "Nghiên cứu mở thêm thị trường trong ba năm tới.",
+      "Điều chỉnh lại định vị thương hiệu toàn công ty.",
+      "Đề ra mục tiêu tăng thị phần trên toàn quốc.",
+      "Lập lịch xe, phân tuyến và theo dõi tỷ lệ giao đúng hẹn mỗi ngày."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 21,
+    "id": "627360820",
+    "question": "Một nhóm sinh viên cùng bán hàng gây quỹ nhưng mỗi người tự chọn sản phẩm, giữ tiền riêng và không ai chịu trách nhiệm về kết quả chung. Muốn nhóm vận hành như một tổ chức, việc cần làm trước là gì?",
+    "options": [
+      "Chỉ tăng số lượng thành viên để bán được nhiều hơn.",
+      "Thống nhất mục tiêu, phân công trách nhiệm và thiết lập cách phối hợp, báo cáo.",
+      "Để mỗi thành viên tự đặt giá và tự quyết định việc sử dụng tiền.",
+      "Chỉ lập một nhóm chat chung mà không thay đổi cách làm."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 22,
+    "id": "627360821",
+    "question": "Một đối thủ mở cửa hàng gần chi nhánh và giảm giá mạnh. Yếu tố môi trường nào vừa thay đổi?",
+    "options": [
+      "Môi trường nhân sự nội bộ.",
+      "Môi trường văn hóa dân tộc.",
+      "Môi trường chính trị.",
+      "Môi trường ngành, đối thủ cạnh tranh."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 23,
+    "id": "627360822",
+    "question": "Dự án giao hàng trễ do bộ phận kho và bán hàng không trao đổi thông tin. Biện pháp tổ chức tốt nhất là gì?",
+    "options": [
+      "Ngừng tổ chức họp xử lý sự cố.",
+      "Thiết lập đầu mối phối hợp và quy trình bàn giao chung.",
+      "Tách biệt hoàn toàn dữ liệu hai phòng.",
+      "Chỉ phạt nhân viên giao hàng."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 24,
+    "id": "627360823",
+    "question": "Luật về bảo vệ dữ liệu khách hàng được sửa đổi, buộc doanh nghiệp cập nhật quy trình. Đây là tác động từ yếu tố nào?",
+    "options": [
+      "Thiết bị trong nhà kho.",
+      "Môi trường chính trị - pháp luật.",
+      "Cơ cấu lương nội bộ.",
+      "Văn hóa nhóm bán hàng."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 25,
+    "id": "627360824",
+    "question": "Đơn đặt hàng thông thường được duyệt theo hạn mức và quy trình lặp lại hằng ngày. Đây là loại quyết định nào?",
+    "options": [
+      "Quyết định được chương trình hóa.",
+      "Quyết định không có quy tắc.",
+      "Quyết định chiến lược không lặp lại.",
+      "Quyết định trong điều kiện hoàn toàn mới."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 26,
+    "id": "627360825",
+    "question": "Dự án triển khai phần mềm đã có mục tiêu, ngân sách và tiến độ, nhưng hai nhóm đều cho rằng nhóm kia chịu trách nhiệm nhập dữ liệu ban đầu. Nhà quản trị cần ưu tiên chức năng nào để xử lý khoảng trống này?",
+    "options": [
+      "Hoạch định lại tầm nhìn năm năm của toàn doanh nghiệp.",
+      "Kiểm tra kết quả cuối dự án trước khi giao trách nhiệm.",
+      "Tổ chức: xác định đầu mối, quyền hạn, nhiệm vụ và quan hệ phối hợp.",
+      "Điều khiển bằng cách chỉ tăng thưởng mà không sửa phân công."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 27,
+    "id": "627360826",
+    "question": "Một trung tâm đào tạo đặt mục tiêu “cải thiện đáng kể dịch vụ trong thời gian sớm nhất”. Ban quản lý cần điều chỉnh thành mục tiêu nào để thuận tiện triển khai và đánh giá?",
+    "options": [
+      "Phấn đấu làm hài lòng tất cả mọi người, không cần giới hạn thời gian.",
+      "Tổ chức càng nhiều cuộc họp càng tốt, không cần đo kết quả.",
+      "Tăng tỷ lệ phản hồi học viên trong 24 giờ từ 70% lên 90% trong ba tháng.",
+      "Nâng chất lượng ở mức cao nhất có thể theo cảm nhận quản lý."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 28,
+    "id": "627360827",
+    "question": "Trước ca sản xuất, nhân viên kiểm tra độ an toàn của máy và nguyên liệu đầu vào. Đây là loại kiểm tra nào?",
+    "options": [
+      "Kiểm tra sau kết quả.",
+      "Kiểm tra phòng ngừa trước hoạt động.",
+      "Kiểm tra cuối năm.",
+      "Kiểm tra chỉ dựa trên khiếu nại."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 29,
+    "id": "627360828",
+    "question": "Một doanh nghiệp giao cùng một chỉ tiêu giao hàng đúng hạn cho bộ phận bán hàng, kho và vận tải nhưng từng bộ phận được thưởng theo chỉ tiêu riêng, khiến đơn thường bị chậm ở khâu bàn giao. Biện pháp quản trị nào xử lý đúng vấn đề cốt lõi?",
+    "options": [
+      "Tăng chỉ tiêu riêng của từng bộ phận để tạo thêm áp lực.",
+      "Giao toàn bộ trách nhiệm giao hàng đúng hạn cho bộ phận vận tải.",
+      "Thiết kế chỉ tiêu phối hợp liên phòng, quy định điểm bàn giao và người chịu trách nhiệm tại mỗi khâu.",
+      "Yêu cầu các bộ phận họp thêm nhưng giữ nguyên cách đo kết quả."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 30,
+    "id": "627360829",
+    "question": "Nhà cung cấp chính chiếm 90% lượng nguyên liệu và thông báo ngừng giao hàng một tháng. Phương án nào giúp giảm phụ thuộc nguồn cung về lâu dài, đồng thời hạn chế rủi ro chất lượng?",
+    "options": [
+      "Tăng dự trữ từ nguồn cũ sau khi họ giao hàng trở lại.",
+      "Tìm nguồn mới đạt chuẩn, đặt thử lượng nhỏ rồi phân bổ đơn hàng.",
+      "Ký hợp đồng độc quyền dài hạn với nguồn cũ để nhận chiết khấu.",
+      "Chuyển toàn bộ đơn hàng sang nguồn mới trước khi kiểm tra chất lượng."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 31,
+    "id": "627360830",
+    "question": "Nhân viên lâu năm hiểu rõ công việc, làm việc chủ động và thường đạt chỉ tiêu. Quản lý nên lựa chọn cách điều hành nào?",
+    "options": [
+      "Kiểm tra từng bước thực hiện của nhân viên mỗi ngày.",
+      "Chỉ giao việc theo hướng dẫn chi tiết, không cho điều chỉnh.",
+      "Giao quyền chủ động trong phạm vi rõ ràng và đánh giá kết quả.",
+      "Để nhân viên tự đặt mọi mục tiêu, không cần thống nhất với quản lý."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 32,
+    "id": "627360831",
+    "question": "Giám đốc chia ngân sách giữa hai phòng dựa trên mục tiêu của từng phòng. Đây là vai trò nào của nhà quản trị?",
+    "options": [
+      "Người liên lạc.",
+      "Người đại diện.",
+      "Người truyền đạt thông tin.",
+      "Người phân bổ nguồn lực."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 33,
+    "id": "627360832",
+    "question": "Công ty giảm được 15% chi phí giao hàng nhưng thường giao nhầm sản phẩm, khiến mục tiêu phục vụ khách không đạt. Kết luận nào đúng nhất?",
+    "options": [
+      "Công ty đạt hiệu quả vì đã giảm chi phí giao hàng.",
+      "Công ty tiết kiệm được nguồn lực nhưng chưa đạt mục tiêu phục vụ.",
+      "Công ty đã đạt đồng thời hiệu quả và hiệu suất cao.",
+      "Chưa thể đánh giá vì chưa biết số lượng nhân viên giao hàng."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 34,
+    "id": "627360833",
+    "question": "Quản lý xem kết quả kinh doanh là sự phối hợp giữa nhân sự, máy móc, nguyên liệu và nhu cầu khách hàng. Đây là quan điểm nào?",
+    "options": [
+      "Quản trị theo chức năng, xem từng phòng ban riêng biệt.",
+      "Quản trị hệ thống, xem các bộ phận có tác động qua lại.",
+      "Quản trị khoa học, chỉ tập trung vào thao tác sản xuất.",
+      "Quản trị hành chính, chỉ tập trung vào mệnh lệnh cấp trên."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 35,
+    "id": "627360834",
+    "question": "Công ty nói rằng “khách hàng là trung tâm” nhưng tiền thưởng chỉ dựa vào doanh số, không xét khiếu nại của khách. Điểm chưa hợp lý là gì?",
+    "options": [
+      "Cách thưởng chưa phù hợp với giá trị công ty công bố.",
+      "Công ty chưa có mục tiêu tăng lợi nhuận hằng năm.",
+      "Quy mô bộ phận bán hàng chưa được xác định.",
+      "Công ty chưa phân chia khách hàng theo khu vực."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 36,
+    "id": "627360835",
+    "question": "Công ty cần dùng xe giao hàng trong 4 năm. Mua xe tốn 500 triệu đồng và 20 triệu đồng chi phí vận hành mỗi năm. Thuê xe tốn trọn gói 135 triệu đồng/năm. Không tính lãi suất và giá bán lại. Phương án nào tiết kiệm hơn?",
+    "options": [
+      "Mua xe, vì tổng chi phí thấp hơn thuê 40 triệu đồng.",
+      "Thuê xe, vì tổng chi phí thấp hơn mua 40 triệu đồng.",
+      "Hai phương án có tổng chi phí bằng nhau.",
+      "Chưa thể tính được vì không biết chi phí bảo dưỡng xe thuê."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 37,
+    "id": "627360836",
+    "question": "Một cửa hàng có vị trí thuận lợi và nhân viên am hiểu khách hàng địa phương, nhưng xử lý đơn hàng trực tuyến còn chậm. Trong khi đó, đối thủ cạnh tranh đang triển khai dịch vụ giao hàng nhanh. Cửa hàng nên ưu tiên thực hiện kế hoạch nào?",
+    "options": [
+      "Mở thêm nhiều điểm bán trước khi cải thiện kênh trực tuyến.",
+      "Tăng quảng cáo trực tuyến nhưng giữ nguyên quy trình xử lý đơn.",
+      "Thử cải tiến đặt hàng và giao nhanh ở khu vực có nhu cầu rõ.",
+      "Giảm nhân viên hiểu địa phương để lấy kinh phí khuyến mãi."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 38,
+    "id": "627360837",
+    "question": "Một quản lý kho hiểu rõ quy trình nhập hàng nhưng thường gây căng thẳng khi trao đổi với tài xế và nhân viên giao nhận. Để giảm xung đột mà vẫn bảo đảm tiến độ, kỹ năng cần ưu tiên rèn luyện là gì?",
+    "options": [
+      "Kỹ năng vẽ chiến lược thị trường dài hạn.",
+      "Kỹ năng lập trình hệ thống kho.",
+      "Kỹ năng nhân sự: giao tiếp, lắng nghe và phối hợp.",
+      "Kỹ năng đọc báo cáo tài chính hợp nhất."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 39,
+    "id": "627360838",
+    "question": "Trưởng phòng luôn công khai nhận lỗi và sửa quy trình, nhân viên dần chủ động báo cáo sai sót. Hiện tượng này cho thấy điều gì?",
+    "options": [
+      "Văn hóa chỉ hình thành từ khẩu hiệu.",
+      "Văn hóa chỉ chịu ảnh hưởng của thị trường.",
+      "Văn hóa không liên quan hành vi lãnh đạo.",
+      "Hành vi lãnh đạo góp phần định hình văn hóa tổ chức."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 40,
+    "id": "627360839",
+    "question": "Trưởng phòng thường xuyên đọc báo cáo thị trường, gặp khách hàng để nhận biết thay đổi nhu cầu, sau đó tổng hợp các tín hiệu quan trọng cho ban lãnh đạo. Vai trò được thể hiện rõ nhất trong giai đoạn thu thập dữ liệu là gì?",
+    "options": [
+      "Vai trò giám sát, thu thập thông tin (monitor).",
+      "Vai trò đại diện nghi lễ.",
+      "Vai trò phân bổ nguồn lực.",
+      "Vai trò thương thuyết hợp đồng."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 41,
+    "id": "627360840",
+    "question": "Nhà hàng dự định khai trương sau 10 ngày, nhưng nhà cung cấp bàn ghế báo giao trễ hai tuần. Cách xử lý nào hợp lý nhất?",
+    "options": [
+      "Kiểm tra tiến độ và tìm nguồn bàn ghế khác đáp ứng tiêu chuẩn.",
+      "Khai trương đúng hạn dù chưa đủ điều kiện phục vụ khách.",
+      "Hoãn mọi công việc, chờ nhà cung cấp hiện tại giao hàng.",
+      "Nhận hàng không đạt chất lượng để giữ ngày khai trương."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 42,
+    "id": "627360841",
+    "question": "Tại xưởng đóng gói, nhóm A được trả theo số hộp hoàn thành nên làm nhanh nhưng tỷ lệ lỗi tăng. Nhà quản lý muốn vận dụng tinh thần quản trị khoa học mà không khuyến khích làm ẩu. Cách thiết kế lại phù hợp nhất?",
+    "options": [
+      "Chỉ tăng tiền thưởng theo số hộp để nâng sản lượng.",
+      "Cắt toàn bộ thưởng và để công nhân tự quyết định thao tác.",
+      "Giữ định mức cũ nhưng bỏ kiểm tra chất lượng.",
+      "Đo thao tác chuẩn, đào tạo cách làm và gắn chỉ tiêu năng suất với chuẩn chất lượng."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 43,
+    "id": "627360842",
+    "question": "Nhân viên lo mất việc khi công ty tái cơ cấu và khó tập trung dù được khen thưởng. Theo Maslow, quản lý nên ưu tiên nhu cầu nào?",
+    "options": [
+      "Nhu cầu được thể hiện bản thân qua công việc mới.",
+      "Nhu cầu được ghi nhận bằng danh hiệu thành tích.",
+      "Nhu cầu giao lưu qua hoạt động tập thể.",
+      "Nhu cầu an toàn, ổn định việc làm và thông tin rõ ràng."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 44,
+    "id": "627360843",
+    "question": "Nhân viên được quyền giải quyết các yêu cầu đổi trả hàng có giá trị tối đa 2 triệu đồng. Việc này giúp phục vụ khách hàng nhanh hơn, nhưng gần đây xuất hiện nhiều trường hợp hoàn tiền bất thường. Người quản lý nên xử lý như thế nào?",
+    "options": [
+      "Giữ quyền xử lý trong hạn mức, làm rõ điều kiện đổi trả và theo dõi trường hợp bất thường.",
+      "Thu hồi toàn bộ quyền đổi trả và yêu cầu giám đốc duyệt từng trường hợp.",
+      "Tăng hạn mức hoàn tiền cho mọi nhân viên để giữ tốc độ phục vụ.",
+      "Chỉ theo dõi thời gian xử lý mà không xem số tiền hoàn trả."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 45,
+    "id": "627360844",
+    "question": "Kiểm kê cuối tháng cho thấy số lượng hàng trong kho khác số ghi sổ. Biện pháp nào giúp hạn chế lặp lại sai lệch?",
+    "options": [
+      "Chỉ kiểm kê vào cuối năm để giảm công việc.",
+      "Tăng số lượng hàng dự trữ để bù sai lệch.",
+      "Đối chiếu số liệu nhập - xuất thường xuyên và kiểm kê định kỳ.",
+      "Giao toàn bộ trách nhiệm kiểm kê cho nhân viên bán hàng."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 46,
+    "id": "627360845",
+    "question": "Một công ty treo khẩu hiệu “khuyến khích phản hồi”, nhưng trong các cuộc họp người nêu vấn đề thường bị chê trách trước tập thể. Điều gì cần thay đổi để giá trị văn hóa này trở nên đáng tin?",
+    "options": [
+      "Ngừng công bố mọi giá trị văn hóa để tránh mâu thuẫn.",
+      "Chỉ thay khẩu hiệu bằng một câu ngắn hơn.",
+      "Thay đổi hành vi của quản lý và cơ chế phản hồi để người báo vấn đề được lắng nghe, xử lý công bằng.",
+      "Yêu cầu nhân viên ngừng nêu khó khăn trong cuộc họp."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 47,
+    "id": "627360846",
+    "question": "Quản lý một cửa hàng nhận thấy doanh số đạt kế hoạch nhưng nhân viên thường xuyên tăng ca, tỷ lệ nghỉ việc tăng và khách phải chờ lâu. Nếu muốn cải thiện bền vững, hành động nào nên ưu tiên?",
+    "options": [
+      "Giữ nguyên cách quản lý vì doanh số đã đạt mục tiêu.",
+      "Tăng chỉ tiêu doanh thu và bỏ theo dõi chỉ số nhân sự.",
+      "Đánh giá đồng thời kết quả, chi phí lao động và trải nghiệm khách rồi điều chỉnh phân công, quy trình.",
+      "Giảm số nhân viên để nâng doanh thu trên đầu người ngay lập tức."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 48,
+    "id": "627360847",
+    "question": "Doanh nghiệp vẫn dùng kế hoạch năm trước dù nhu cầu thị trường thay đổi nhanh. Cách giảm rủi ro phù hợp nhất là gì?",
+    "options": [
+      "Theo dõi dữ liệu mới thường xuyên và điều chỉnh kế hoạch khi cần.",
+      "Duy trì kế hoạch cũ để tránh phát sinh chi phí thay đổi.",
+      "Chỉ cập nhật kế hoạch vào cuối năm tài chính.",
+      "Giao từng phòng tự xử lý thay đổi mà không chia sẻ thông tin."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 49,
+    "id": "627360848",
+    "question": "Công ty muốn hai phòng kinh doanh và vận hành phối hợp chặt chẽ hơn. Giải pháp nào tạo thay đổi văn hóa rõ nhất?",
+    "options": [
+      "Đặt mục tiêu chung và ghi nhận kết quả phối hợp của hai phòng.",
+      "Tổ chức tập huấn chung nhưng chỉ đánh giá thành tích riêng từng phòng.",
+      "Yêu cầu hai phòng gửi báo cáo riêng trực tiếp cho giám đốc.",
+      "Giao trưởng phòng tự giải quyết mọi xung đột khi phát sinh."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 50,
+    "id": "627360849",
+    "question": "Giám đốc áp dụng cùng một bộ quy tắc giám sát chi tiết cho nhân viên nhập liệu mới và nhóm nghiên cứu đã có nhiều chuyên gia. Nhóm nghiên cứu mất chủ động, kết quả sáng tạo giảm. Cách nhận định nào có cơ sở nhất?",
+    "options": [
+      "Mọi quy tắc giám sát đều vô ích trong tổ chức.",
+      "Mô hình quản trị luôn phải giống nhau ở tất cả bộ phận.",
+      "Cách quản trị cần xét năng lực nhân sự và tính chất công việc, không áp dụng cứng nhắc.",
+      "Chỉ cần giảm ngân sách nghiên cứu để nhóm làm việc hiệu quả."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 51,
+    "id": "627360850",
+    "question": "Sau sáp nhập, hai nhóm dùng quy trình bàn giao khác nhau nên thường đổ lỗi khi công việc chậm. Biện pháp nào giúp xây dựng cách làm việc chung lâu dài?",
+    "options": [
+      "Áp dụng ngay quy trình của một nhóm và phạt nhóm còn lại nếu làm khác.",
+      "Giữ hai quy trình riêng để các nhóm đỡ phải thay đổi.",
+      "Cùng thống nhất nguyên tắc, thử quy trình chung và lấy ý kiến điều chỉnh.",
+      "Chuyển tất cả việc bàn giao sang giám đốc để tránh tranh cãi."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 52,
+    "id": "627360851",
+    "question": "Hai nhóm đều cần phòng họp vào cùng thời điểm để giải quyết công việc gấp. Cách giải quyết xung đột theo hướng hợp tác là gì?",
+    "options": [
+      "Ưu tiên nhóm có đông thành viên hơn.",
+      "Trao đổi nhu cầu hai nhóm và thống nhất lịch sử dụng hợp lý.",
+      "Để trưởng nhóm có chức vụ cao hơn quyết định tất cả.",
+      "Chia thời gian cố định như cũ dù một nhóm không thể sử dụng."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 53,
+    "id": "627360852",
+    "question": "Công ty chọn một trong hai phương án kinh doanh cho mùa tới. Phương án A: lãi 120 triệu đồng nếu nhu cầu cao (xác suất 40%), lãi 20 triệu nếu nhu cầu thấp (60%). Phương án B: lãi 70 triệu khi nhu cầu cao và 50 triệu khi nhu cầu thấp. Nếu chỉ xét lợi nhuận kỳ vọng, phương án nào tốt hơn?",
+    "options": [
+      "Chọn B vì B chắc chắn có lợi nhuận cao hơn trong mọi kịch bản.",
+      "Hai phương án có lợi nhuận kỳ vọng bằng nhau.",
+      "Chọn A vì lợi nhuận kỳ vọng là 60 triệu đồng, cao hơn B là 58 triệu đồng.",
+      "Chọn B vì lợi nhuận kỳ vọng là 70 triệu đồng."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 54,
+    "id": "627360853",
+    "question": "Đơn hàng mùa cao điểm dự kiến dao động từ 800 đến 1.300 đơn/tuần. Tăng ca và thuê ngoài đều phát sinh chi phí. Kế hoạch nào giúp sử dụng nguồn lực linh hoạt nhất?",
+    "options": [
+      "Luôn bố trí năng lực xử lý 1.300 đơn/tuần.",
+      "Thuê ngoài cố định 1.300 đơn/tuần cho cả mùa.",
+      "Quy định mức đơn hàng để quyết định khi nào tăng ca hoặc thuê ngoài.",
+      "Chỉ chuẩn bị cho 800 đơn/tuần và xử lý phát sinh khi khách phàn nàn."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 55,
+    "id": "627360854",
+    "question": "Một nhân viên bán hàng có năng lực nhưng không còn chủ động đề xuất vì góp ý trước đây ít được phản hồi. Quản lý nên làm gì trước?",
+    "options": [
+      "Trao đổi để hiểu nguyên nhân, phản hồi góp ý cũ và khuyến khích đề xuất mới.",
+      "Chuyển ngay nhân viên sang vị trí ít cần đưa ra sáng kiến.",
+      "Tăng giám sát từng cuộc gọi để nâng kỷ luật thực hiện.",
+      "Tăng chỉ tiêu bán hàng mà chưa thảo luận về khó khăn đang gặp."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 56,
+    "id": "627360855",
+    "question": "Một công ty triển khai làm việc kết hợp tại văn phòng và từ xa. Bộ phận xử lý đơn cần quy trình thống nhất, còn nhóm sáng tạo cần quyền thử nghiệm; dữ liệu khách hàng phải bảo mật. Phương án nào phối hợp các quan điểm quản trị hợp lý nhất?",
+    "options": [
+      "Áp cùng cơ chế giám sát từng phút cho mọi nhóm.",
+      "Cho mọi nhân viên tự quyết lưu trữ dữ liệu khách hàng để tăng linh hoạt.",
+      "Chỉ đo số giờ có mặt, không đo kết quả đầu ra.",
+      "Chuẩn hóa công việc lặp lại, giao quyền theo tính chất nhiệm vụ và kiểm soát dữ liệu theo rủi ro."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 57,
+    "id": "627360856",
+    "question": "Máy chủ đặt hàng ngừng hoạt động đúng giờ cao điểm, khiến nhiều đơn chưa được xác nhận. Trưởng bộ phận lập tổ xử lý sự cố, chuyển đơn sang quy trình dự phòng và thông báo cho các bên liên quan. Vai trò nào nổi bật nhất?",
+    "options": [
+      "Người đại diện trong sự kiện lễ tân.",
+      "Người giải quyết xáo trộn và tình huống bất thường.",
+      "Người phát ngôn giới thiệu thương hiệu.",
+      "Người kết nối xã giao ngoài doanh nghiệp."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 58,
+    "id": "627360857",
+    "question": "Một chi nhánh có lợi thế về giao hàng nhanh và chăm sóc khách hàng tốt nhưng nguồn vốn hạn chế. Trong khi đó, đối thủ cạnh tranh đang giảm giá bán. Chi nhánh nên lựa chọn chiến lược cạnh tranh nào?",
+    "options": [
+      "Bán tất cả các nhóm sản phẩm mà đối thủ đang kinh doanh.",
+      "Tập trung nhóm khách đề cao tốc độ và chất lượng phục vụ.",
+      "Giảm giá dưới chi phí trong thời gian dài để thu hút khách.",
+      "Mở thêm nhiều chi nhánh ngay để tăng độ phủ thị trường."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 59,
+    "id": "627360858",
+    "question": "Doanh nghiệp có ba dòng sản phẩm khác biệt, mỗi dòng cần đội ngũ bán hàng và phát triển riêng. Cơ cấu nào đáng cân nhắc?",
+    "options": [
+      "Chỉ chia theo ca trực.",
+      "Chỉ một bộ phận không phân nhiệm.",
+      "Cơ cấu theo sản phẩm.",
+      "Cơ cấu không có người chịu trách nhiệm."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 60,
+    "id": "627360859",
+    "question": "Công ty đánh giá hai phần mềm X và Y theo thang điểm 10 (điểm càng cao càng tốt), dựa trên 3 tiêu chí: bảo mật (50%), chi phí (30%) và dễ sử dụng (20%). Điểm của X theo thứ tự 3 tiêu chí là 8, 7, 9; của Y là 7, 9, 8. Nếu tính điểm theo trọng số, công ty nên chọn phần mềm nào?",
+    "options": [
+      "Chọn Y vì điểm tiêu chí chi phí của Y cao hơn.",
+      "Chọn Y vì điểm tổng hợp là 8,0, cao hơn X.",
+      "Chọn X vì điểm tổng hợp 7,9 cao hơn Y là 7,8.",
+      "Chọn X vì dễ dùng có trọng số cao nhất."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 61,
+    "id": "627360860",
+    "question": "Tỷ lệ nghỉ việc tăng vì lịch làm tăng ca thiếu hợp lý. Vấn đề này trước hết thuộc nhóm yếu tố nào?",
+    "options": [
+      "Môi trường đối thủ.",
+      "Môi trường nội bộ doanh nghiệp.",
+      "Môi trường thiên nhiên.",
+      "Môi trường pháp luật."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 62,
+    "id": "627360861",
+    "question": "Giám đốc giao quyền duyệt chi vật tư dưới 5 triệu đồng cho trưởng xưởng để giảm thời gian chờ. Cách nào giúp phân quyền hiệu quả hơn mà vẫn kiểm soát được ngân sách?",
+    "options": [
+      "Không cần quy định chứng từ vì mọi khoản đều dưới 5 triệu đồng.",
+      "Yêu cầu giám đốc ký lại trước khi mọi khoản chi được thực hiện.",
+      "Cho trưởng xưởng tự nâng hạn mức trong tình huống bất kỳ.",
+      "Quy định điều kiện chi, hạn mức, hồ sơ lưu và kiểm tra các khoản chi bất thường."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 63,
+    "id": "627360862",
+    "question": "Nhân viên mắc lỗi lần đầu vì chưa được hướng dẫn quy trình mới. Quản lý nên xử lý thế nào?",
+    "options": [
+      "Yêu cầu tự đọc tài liệu rồi tiếp tục làm việc ngay.",
+      "Chuyển nhân viên sang vị trí khác mà chưa xác minh lỗi.",
+      "Đưa ra hình thức kỷ luật trước khi làm rõ nguyên nhân.",
+      "Hướng dẫn lại, kiểm tra cách thực hiện và theo dõi kết quả."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 64,
+    "id": "627360863",
+    "question": "Ngân sách hiện có không đủ để mở tất cả cửa hàng như kế hoạch. Phương án nào hợp lý nhất?",
+    "options": [
+      "Ưu tiên điểm bán có triển vọng và điều chỉnh tiến độ đầu tư.",
+      "Giữ nguyên số điểm bán, giảm chi phí đào tạo nhân viên.",
+      "Mở đủ số điểm bán rồi tìm nguồn vốn bổ sung sau.",
+      "Tăng ngân sách tiếp thị để bù thiếu vốn đầu tư."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 65,
+    "id": "627360864",
+    "question": "Hai doanh nghiệp sáp nhập: bên A đề cao tuân thủ quy trình, bên B đề cao xử lý nhanh theo sáng kiến cá nhân. Các nhóm liên tục tranh cãi khi xử lý yêu cầu khách. Cách thay đổi văn hóa nào ít gây phản kháng và bền vững hơn?",
+    "options": [
+      "Cùng xây nguyên tắc chung: chuẩn hóa điểm kiểm soát bắt buộc và cho phép linh hoạt trong giới hạn rõ ràng.",
+      "Áp toàn bộ văn hóa của bên lớn hơn mà không trao đổi.",
+      "Giữ hai cách làm tách biệt vĩnh viễn dù phải phối hợp hằng ngày.",
+      "Chỉ tổ chức một sự kiện gắn kết rồi coi như đã thống nhất văn hóa."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 66,
+    "id": "627360865",
+    "question": "Doanh nghiệp muốn mở rộng sang thị trường miền Trung trong ba năm. Nội dung này thuộc loại hoạch định nào?",
+    "options": [
+      "Phân ca trong ngày.",
+      "Hoạch định chiến lược.",
+      "Lập lịch làm việc một tuần.",
+      "Kiểm tra sau hoạt động."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 67,
+    "id": "627360866",
+    "question": "Quản lý muốn nhân viên hiểu mối liên hệ giữa kết quả bán hàng và tiền thưởng. Cách làm nào phù hợp?",
+    "options": [
+      "Thưởng bằng nhau để tránh so sánh thành tích.",
+      "Thưởng dựa trên đánh giá cảm nhận của trưởng nhóm.",
+      "Công bố chỉ tiêu, cách tính kết quả và quy chế thưởng rõ ràng.",
+      "Chỉ thông báo số tiền thưởng sau khi kết thúc kỳ đánh giá."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 68,
+    "id": "627360867",
+    "question": "Công ty muốn mở thị trường nước ngoài. Ban giám đốc quyết định thị trường ưu tiên; trưởng phòng kinh doanh xây kế hoạch bán theo quý; tổ trưởng phân ca tiếp nhận đơn hằng ngày. Cách phân loại cấp quản trị nào đúng nhất?",
+    "options": [
+      "Ba người đều thuộc quản trị cấp cơ sở vì đều liên quan bán hàng.",
+      "Ban giám đốc cấp trung, trưởng phòng cấp cơ sở, tổ trưởng cấp cao.",
+      "Ban giám đốc cấp cao, trưởng phòng cấp cơ sở, tổ trưởng cấp trung.",
+      "Ban giám đốc cấp cao, trưởng phòng cấp trung, tổ trưởng cấp cơ sở."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 69,
+    "id": "627360868",
+    "question": "Trưởng phòng thay mặt doanh nghiệp đàm phán điều khoản hợp đồng với khách hàng lớn. Người này đang thực hiện vai trò nào?",
+    "options": [
+      "Vai trò thương thuyết.",
+      "Vai trò liên lạc.",
+      "Vai trò phổ biến thông tin.",
+      "Vai trò đại diện nghi lễ."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 70,
+    "id": "627360869",
+    "question": "Nhà máy đo thời gian từng thao tác, chuẩn hóa công cụ để giảm động tác thừa. Cách làm gần nhất với trường phái nào?",
+    "options": [
+      "Quản trị khoa học.",
+      "Quản trị hành vi.",
+      "Quản trị hệ thống.",
+      "Quản trị theo tình huống."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 71,
+    "id": "627360870",
+    "question": "Một trưởng phòng phải chịu trách nhiệm kết quả giao hàng nhưng mọi thay đổi ca làm việc đều phải chờ giám đốc phê duyệt, thường khiến xử lý chậm. Vận dụng nguyên tắc quyền hạn gắn với trách nhiệm, doanh nghiệp nên làm gì?",
+    "options": [
+      "Giữ trách nhiệm ở trưởng phòng nhưng không giao thêm quyền hạn.",
+      "Trao quyền không giới hạn và không cần báo cáo.",
+      "Giao thẩm quyền điều chỉnh ca trong phạm vi rõ ràng, kèm tiêu chuẩn kết quả và báo cáo.",
+      "Chuyển toàn bộ trách nhiệm giao hàng cho giám đốc."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 72,
+    "id": "627360871",
+    "question": "Một nhân viên nhận hai chỉ thị trái ngược từ hai cấp trên trực tiếp. Nguyên tắc tổ chức nào cần được xem xét?",
+    "options": [
+      "Tầm hạn quản trị rộng.",
+      "Phân chia theo địa bàn.",
+      "Chuyên môn hóa lao động.",
+      "Thống nhất mệnh lệnh."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 73,
+    "id": "627360872",
+    "question": "Một quản lý phát hiện khách hàng muốn mua theo gói thuê bao thay vì mua lẻ. Anh đề xuất thử mô hình giá mới ở một chi nhánh, chấp nhận rủi ro có kiểm soát và đo kết quả trước khi mở rộng. Đây chủ yếu là vai trò nào?",
+    "options": [
+      "Người đại diện trong nghi lễ.",
+      "Người phổ biến thông tin đã có.",
+      "Người thương thuyết giải quyết tranh chấp.",
+      "Người khởi xướng cải tiến, tìm cơ hội mới."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 74,
+    "id": "627360873",
+    "question": "Hai nhân viên bất đồng về việc ai chịu trách nhiệm một công đoạn và làm chậm tiến độ. Người quản lý nên làm gì trước?",
+    "options": [
+      "Trao đổi với hai bên để xác định nguyên nhân và phần việc của từng người.",
+      "Chuyển ngay một người sang bộ phận khác.",
+      "Để hai người tự giải quyết, chưa cần làm rõ trách nhiệm.",
+      "Quyết định người chịu trách nhiệm trước khi nghe ý kiến hai bên."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 75,
+    "id": "627360874",
+    "question": "Hai cửa hàng cùng được giao xử lý 500 đơn/tháng. Cửa hàng X xử lý 520 đơn nhưng có 35 đơn sai; cửa hàng Y xử lý 500 đơn và có 4 đơn sai. Mục tiêu chính là giao đúng sản phẩm, với ngưỡng sai tối đa 1%. Kết luận nào có cơ sở nhất?",
+    "options": [
+      "X tốt hơn vì xử lý nhiều đơn hơn, bất kể sai sót.",
+      "Hai cửa hàng đạt mục tiêu như nhau vì đều xử lý ít nhất 500 đơn.",
+      "Y kém hơn vì tổng số đơn xử lý thấp hơn X.",
+      "Y đáp ứng mục tiêu về số lượng và độ chính xác; X không đáp ứng ngưỡng sai sót."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 76,
+    "id": "627360875",
+    "question": "Nhu cầu hàng hóa tăng do mức thu nhập của người dân trong khu vực cải thiện. Nhà quản trị đang xem xét yếu tố nào?",
+    "options": [
+      "Định mức máy móc.",
+      "Môi trường kinh tế.",
+      "Cấu trúc tổ chức.",
+      "Môi trường xã hội."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 77,
+    "id": "627360876",
+    "question": "Công ty có hai xe giao hàng và nhiều tuyến có thời gian đi, sức chứa, số đơn khác nhau. Trước khi bố trí, quản lý dùng bảng dữ liệu để so sánh các phương án đáp ứng giới hạn năng lực xe. Đây là cách tiếp cận nào?",
+    "options": [
+      "Chỉ dựa vào thói quen của tài xế lâu năm.",
+      "Ứng dụng phân tích định lượng để hỗ trợ phân bổ nguồn lực.",
+      "Quản trị chỉ bằng khẩu hiệu văn hóa.",
+      "Loại bỏ mọi giới hạn năng lực vận tải."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 78,
+    "id": "627360877",
+    "question": "Hai phương án quảng cáo có ngân sách như nhau, nhưng một phương án tiếp cận đúng khách hàng mục tiêu tốt hơn. Khi chọn kế hoạch, nên căn cứ vào điều gì?",
+    "options": [
+      "Chọn phương án có hình ảnh bắt mắt hơn.",
+      "Chọn phương án được nhiều nhân viên yêu thích hơn.",
+      "Chọn phương án có thời gian triển khai ngắn nhất.",
+      "Chọn phương án phù hợp mục tiêu và có kết quả dự kiến tốt hơn."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 79,
+    "id": "627360878",
+    "question": "Hai chi nhánh khác nhau về quy mô và đặc điểm thị trường nên giám đốc chọn cách điều hành khác nhau. Đây là cách tiếp cận nào?",
+    "options": [
+      "Quản trị định lượng.",
+      "Quản trị theo tình huống.",
+      "Quản trị hành chính.",
+      "Quản trị khoa học."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 80,
+    "id": "627360879",
+    "question": "Doanh nghiệp dự báo nhu cầu hàng hóa giảm vào mùa mưa. Cách lập kế hoạch hàng tồn kho phù hợp nhất là gì?",
+    "options": [
+      "Điều chỉnh lượng nhập theo dự báo và duy trì tồn kho an toàn.",
+      "Giữ lượng nhập như mùa cao điểm để được chiết khấu cao.",
+      "Tăng tồn kho hàng dễ hỏng để tránh thiếu hàng khi nhu cầu tăng.",
+      "Chỉ giảm lượng nhập sau khi hàng tồn vượt sức chứa của kho."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 81,
+    "id": "627360880",
+    "question": "Bộ phận mua hàng chọn nguyên liệu rẻ hơn 8%, nhưng tỷ lệ hàng lỗi ở sản xuất tăng và chi phí bảo hành sau bán tăng mạnh. Theo cách tiếp cận hệ thống, quản lý nên đánh giá phương án mua hàng như thế nào?",
+    "options": [
+      "Đánh giá tổng tác động đến chất lượng, sản xuất, bảo hành và chi phí toàn doanh nghiệp.",
+      "Chỉ ghi nhận tiết kiệm 8% ở phòng mua hàng.",
+      "Bỏ qua phản hồi từ sản xuất vì không thuộc trách nhiệm mua hàng.",
+      "Giữ nguyên nhà cung cấp mới để bảo vệ KPI của phòng mua."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 82,
+    "id": "627360881",
+    "question": "Trưởng ca trực tiếp hướng dẫn công nhân vận hành và sửa lỗi máy. Kỹ năng nào được sử dụng nhiều nhất?",
+    "options": [
+      "Kỹ năng nhân sự.",
+      "Kỹ năng tư duy tổng thể.",
+      "Kỹ năng kỹ thuật.",
+      "Kỹ năng hoạch định chiến lược."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 83,
+    "id": "627360882",
+    "question": "Doanh nghiệp chưa biết chính sách thuế mới sẽ có hiệu lực khi nào. Cách chuẩn bị phù hợp nhất là gì?",
+    "options": [
+      "Tính ngay chi phí theo mức thuế cao nhất cho mọi trường hợp.",
+      "Theo dõi thông tin chính thức và lập các phương án chi phí.",
+      "Dừng tất cả hợp đồng cho đến khi chính sách được công bố.",
+      "Giữ nguyên kế hoạch, chỉ điều chỉnh khi phát sinh chi phí."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 84,
+    "id": "627360883",
+    "question": "Ban lãnh đạo xác định hướng phát triển công ty trong 5 năm tới khi công nghệ thay đổi nhanh. Kỹ năng nào cần được chú trọng nhất?",
+    "options": [
+      "Kỹ năng kỹ thuật.",
+      "Kỹ năng tư duy tổng thể.",
+      "Kỹ năng phục vụ khách hàng.",
+      "Kỹ năng kiểm tra chứng từ."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 85,
+    "id": "627360884",
+    "question": "Một kỹ thuật viên giỏi được giao quản lý tổ bảo trì gồm 8 người. Công việc nào cho thấy người này đã chuyển sang thực hiện trách nhiệm của nhà quản trị?",
+    "options": [
+      "Tự sửa tất cả máy móc khó để chứng tỏ năng lực chuyên môn.",
+      "Phân công ca trực, theo dõi thời hạn xử lý và hỗ trợ thành viên hoàn thành mục tiêu tổ.",
+      "Chỉ nhận những nhiệm vụ sửa chữa phức tạp nhất từ giám đốc.",
+      "Tự chọn dụng cụ tốt nhất cho phần việc cá nhân."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 86,
+    "id": "627360885",
+    "question": "Xưởng đã cải thiện ánh sáng và nhiệt độ, nhưng tổ làm việc vẫn thiếu chủ động. Khi người quản lý cho nhân viên đóng góp ý kiến về cách phân ca, sự hợp tác được cải thiện. Cách giải thích nào phù hợp nhất với quan điểm coi trọng con người?",
+    "options": [
+      "Tổ chức chỉ cần máy móc tốt để đạt năng suất cao.",
+      "Quan hệ nhóm và sự tham gia có thể ảnh hưởng đến hành vi làm việc.",
+      "Mọi vấn đề năng suất đều do định mức kỹ thuật chưa đủ chặt.",
+      "Công nhân luôn phản đối quy tắc và không thể tham gia quản trị."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 87,
+    "id": "627360886",
+    "question": "Năng suất một tổ sản xuất thấp dù máy móc hoạt động tốt. Khi trưởng nhóm tăng trao đổi và ghi nhận đóng góp, năng suất cải thiện. Cách làm này gần với quan điểm nào?",
+    "options": [
+      "Quản trị khoa học, chú trọng chuẩn hóa thao tác.",
+      "Quản trị hành chính, chú trọng cơ cấu quyền hạn.",
+      "Quản trị định lượng, chú trọng mô hình số liệu.",
+      "Quản trị hành vi, chú trọng quan hệ con người."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 88,
+    "id": "627360887",
+    "question": "Trưởng nhóm thường ngắt lời người khác khi họp, khiến nhân viên ngại nêu ý tưởng. Cách lãnh đạo nào phù hợp nhất?",
+    "options": [
+      "Giảm thời lượng họp bằng cách chỉ nghe báo cáo trưởng nhóm.",
+      "Lắng nghe, đặt câu hỏi mở và tạo cơ hội phát biểu bình đẳng.",
+      "Yêu cầu nhân viên gửi ý kiến riêng cho cấp trên trực tiếp.",
+      "Chuyển mọi ý kiến sang báo cáo cuối tháng để tránh tranh luận."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 89,
+    "id": "627360888",
+    "question": "Doanh nghiệp quy định rõ chức năng của các phòng ban, quyền hạn quản lý và tuyến báo cáo. Cách làm này gần với trường phái quản trị nào nhất?",
+    "options": [
+      "Quản trị hành vi, chú trọng động cơ làm việc.",
+      "Quản trị hành chính, chú trọng cơ cấu và nguyên tắc.",
+      "Quản trị khoa học, chú trọng thao tác lao động.",
+      "Quản trị định lượng, chú trọng mô hình tính toán."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 90,
+    "id": "627360889",
+    "question": "Một nhà máy nhỏ trước đây do chủ trực tiếp giao việc, nay mở rộng thành ba phân xưởng với hàng trăm công nhân. Các tổ thường làm khác quy trình, khó phối hợp và không rõ trách nhiệm. Nhu cầu quản trị nào nổi bật khi quy mô sản xuất tăng?",
+    "options": [
+      "Xây dựng nguyên tắc phân công, phối hợp và kiểm soát nhất quán.",
+      "Bỏ tất cả hướng dẫn để từng người làm theo kinh nghiệm riêng.",
+      "Trao mọi quyết định nhỏ cho chủ doanh nghiệp để tránh phân quyền.",
+      "Chỉ tuyển người giỏi mà không cần cơ chế tổ chức."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 91,
+    "id": "627360890",
+    "question": "Doanh nghiệp có hệ thống phần mềm cũ khiến dữ liệu bán hàng cập nhật chậm. Vấn đề chủ yếu thuộc môi trường nào?",
+    "options": [
+      "Nguồn lực công nghệ nội bộ.",
+      "Đối thủ ngành.",
+      "Thiên nhiên.",
+      "Luật pháp vĩ mô."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 92,
+    "id": "627360891",
+    "question": "Một khách hàng lớn yêu cầu giao hàng nhanh hơn nếu muốn gia hạn hợp đồng. Đây là áp lực trực tiếp từ đâu?",
+    "options": [
+      "Văn hóa dân tộc bên ngoài.",
+      "Môi trường công nghệ vĩ mô.",
+      "Môi trường chính trị quốc tế.",
+      "Khách hàng trong môi trường vi mô."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 93,
+    "id": "627360892",
+    "question": "Một doanh nghiệp triển khai dây chuyền mới. Nhân viên phản đối quy trình dù thử nghiệm cho thấy năng suất tốt hơn; các phòng ban lại chưa thống nhất quy tắc bàn giao. Hướng giải quyết nào phản ánh cách tiếp cận hội nhập?",
+    "options": [
+      "Chỉ đo thời gian thao tác, bỏ qua vấn đề phối hợp và thái độ nhân viên.",
+      "Chỉ tổ chức hoạt động gắn kết, giữ nguyên quy trình bàn giao đang lỗi.",
+      "Kết hợp chuẩn hóa kỹ thuật, làm rõ trách nhiệm và để nhân viên tham gia góp ý triển khai.",
+      "Chuyển toàn bộ khâu triển khai cho phòng nhân sự mà không đánh giá năng suất."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 94,
+    "id": "627360893",
+    "question": "Một giám sát viên phụ trách quá nhiều nhân viên nên phản hồi chậm và bỏ sót lỗi. Doanh nghiệp nên làm gì để khắc phục tình trạng này?",
+    "options": [
+      "Giao thêm nhân viên cho giám sát viên đó để thống nhất đầu mối.",
+      "Chuyển toàn bộ trách nhiệm giám sát cho công nhân tự đánh giá.",
+      "Giảm số nhân viên mỗi giám sát viên phụ trách hoặc bổ sung người hỗ trợ.",
+      "Tăng biểu mẫu báo cáo nhưng giữ nguyên cách phân công."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 95,
+    "id": "627360894",
+    "question": "Cửa hàng thử lịch làm việc mới, đo năng suất, lấy ý kiến nhân viên rồi điều chỉnh. Cách làm này thể hiện điều gì?",
+    "options": [
+      "Ưu tiên kinh nghiệm hơn mọi số liệu đo lường.",
+      "Chỉ dựa trên phản hồi mà không xét kết quả thực hiện.",
+      "Kết hợp số liệu và phản hồi thực tế để ra quyết định.",
+      "Chỉ thực hiện kiểm tra sau khi kết thúc năm."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 96,
+    "id": "627360895",
+    "question": "Sau khi thử tuyến giao hàng mới, tỷ lệ đúng hẹn tăng từ 85% lên 92% nhưng chi phí tăng 25%. Trước khi áp dụng cho toàn bộ chi nhánh, quản lý nên làm gì?",
+    "options": [
+      "Triển khai ngay vì tỷ lệ đúng hẹn đã tăng.",
+      "So sánh lợi ích tăng tỷ lệ đúng hẹn với chi phí tăng thêm.",
+      "Hủy thử nghiệm ngay vì chi phí tăng 25%.",
+      "Để từng cửa hàng tự chọn mà không dùng tiêu chí chung."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 97,
+    "id": "627360896",
+    "question": "Công ty có hai dự án bán hàng cùng nhắm đến một nhóm khách nhưng hai phòng lập kế hoạch khuyến mãi trái ngược nhau. Ban giám đốc cần làm rõ một chương trình hành động chung cho mục tiêu này. Nguyên tắc nào phù hợp nhất?",
+    "options": [
+      "Thống nhất định hướng cho các hoạt động có cùng mục tiêu.",
+      "Mỗi nhân viên phải có hai người chỉ huy trực tiếp.",
+      "Bỏ mọi mục tiêu chung và chỉ đánh giá từng cá nhân.",
+      "Phân chia hoạt động theo sở thích của từng phòng."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 98,
+    "id": "627360897",
+    "question": "Hỏa hoạn nhỏ xảy ra tại kho, cần sơ tán ngay theo quy trình. Phong cách lãnh đạo phù hợp nhất lúc này là gì?",
+    "options": [
+      "Chỉ huy quyết đoán theo phương án khẩn cấp.",
+      "Trì hoãn đến khi mọi người đồng thuận.",
+      "Dân chủ, biểu quyết từng bước.",
+      "Thả nổi để nhân viên tự quyết."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 99,
+    "id": "627360898",
+    "question": "Báo cáo cho thấy tỷ lệ giao đúng hẹn tăng lên 97%, vượt chuẩn 95%; tuy nhiên số khiếu nại về hàng hư hỏng cũng tăng gấp đôi. Nếu chỉ kết luận hoạt động đã tốt vì đạt chỉ số đúng hẹn, nhà quản trị bỏ sót điều gì?",
+    "options": [
+      "Cần sử dụng đồng thời chỉ tiêu thời gian và chất lượng, xác minh nguyên nhân khiếu nại trước khi kết luận.",
+      "Cần hạ chuẩn giao đúng hẹn xuống 90% để phù hợp thực tế.",
+      "Chỉ cần tăng tần suất đo tỷ lệ đúng hẹn, không cần xem khiếu nại.",
+      "Cần ngừng kiểm tra vì các KPI có thể mâu thuẫn."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 100,
+    "id": "627360899",
+    "question": "Công ty dịch vụ chia bộ phận riêng phục vụ khách doanh nghiệp và khách cá nhân. Đây là cơ cấu phân chia theo gì?",
+    "options": [
+      "Theo khu vực sản xuất.",
+      "Theo quy trình máy móc.",
+      "Theo chức vụ trong hội đồng quản trị.",
+      "Theo nhóm khách hàng."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 101,
+    "id": "627360900",
+    "question": "Dự án giữa nhiều phòng ban bị chậm vì chưa rõ ai phê duyệt công việc và ai bàn giao. Giải pháp tổ chức cần làm trước là gì?",
+    "options": [
+      "Để mỗi phòng tự xây dựng tiến độ mà không cần phối hợp.",
+      "Giao hai trưởng phòng cùng quyết định cuối cùng cho mọi việc.",
+      "Quy định rõ người thực hiện, người phê duyệt và thời hạn bàn giao.",
+      "Chuyển tất cả việc phê duyệt nhỏ lên giám đốc công ty."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 102,
+    "id": "627360901",
+    "question": "Một sản phẩm thay thế rẻ hơn 10% xuất hiện, nhưng nhiều khách cũ vẫn thích dịch vụ của công ty. Trước khi giảm giá trên diện rộng, quản lý nên làm gì?",
+    "options": [
+      "Giảm giá mọi sản phẩm để giữ thị phần trong ngắn hạn.",
+      "Chuyển toàn bộ nguồn lực sang sản phẩm thay thế.",
+      "Tăng sản lượng hàng cũ để giảm chi phí đơn vị.",
+      "Phân nhóm khách hàng và thử giải pháp giữ khách phù hợp từng nhóm."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 103,
+    "id": "627360902",
+    "question": "Sau mỗi tuần, trưởng bộ phận đối chiếu tiến độ thực tế với kế hoạch, phát hiện công việc trễ rồi điều chỉnh thứ tự ưu tiên cho tuần sau. Hoạt động nổi bật nhất là gì?",
+    "options": [
+      "Kiểm tra kết quả và sử dụng phản hồi để điều chỉnh hoạt động.",
+      "Tuyển thêm nhân viên bất kể nguyên nhân chậm.",
+      "Xây dựng sứ mệnh mới cho toàn công ty.",
+      "Thay đổi sơ đồ cơ cấu tổ chức dù không có vấn đề phân quyền."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 104,
+    "id": "627360903",
+    "question": "Ba cửa hàng thường thiếu nhân viên vào cuối tuần và đã có số liệu lượng khách từng giờ. Cách quyết định lịch làm việc hợp lý nhất là gì?",
+    "options": [
+      "Chia đều nhân viên cho mọi khung giờ trong tuần.",
+      "Dựa vào đề xuất của nhân viên có thâm niên nhất.",
+      "Dựa vào lượng khách từng giờ để so sánh các phương án phân ca.",
+      "Chỉ tăng ca sau khi khách phàn nàn về thời gian chờ."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 105,
+    "id": "627360904",
+    "question": "Một trưởng bộ phận quản lý đội ngũ nhân viên giàu kinh nghiệm, công việc được phân công rõ ràng và dễ kiểm tra. Trong trường hợp này, nên điều chỉnh số lượng nhân viên trực tiếp quản lý như thế nào?",
+    "options": [
+      "Thêm một cấp quản lý giữa trưởng bộ phận và nhân viên.",
+      "Yêu cầu giám đốc trực tiếp giao việc cho từng nhân viên.",
+      "Có thể quản lý nhiều nhân viên hơn nếu vẫn bảo đảm giám sát tốt.",
+      "Giảm trao đổi với nhân viên để tiết kiệm thời gian điều hành."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 106,
+    "id": "627360905",
+    "question": "Một doanh nghiệp nhập nguyên liệu có thể gặp ba kịch bản tỷ giá trong quý tới. Chưa có dự báo nào đủ tin cậy và việc ký hợp đồng cố định toàn bộ sẽ tạo rủi ro lớn. Nhà quản trị nên tổ chức ra quyết định như thế nào?",
+    "options": [
+      "Chọn kịch bản có tỷ giá thấp nhất rồi coi đó là chắc chắn.",
+      "Đợi đến cuối quý mới tìm nhà cung cấp dù hợp đồng phải ký ngay.",
+      "Chỉ dùng dự báo của một nhân viên để loại bỏ các phương án khác.",
+      "Lập các kịch bản, xác định mức chịu rủi ro và chọn phương án có cơ chế điều chỉnh khi tỷ giá đổi."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 107,
+    "id": "627360906",
+    "question": "Doanh số nhóm thấp hơn chỉ tiêu nhưng trưởng nhóm chỉ nói “mọi người làm chưa tốt”. Cách phản hồi nào giúp nhóm cải thiện kết quả?",
+    "options": [
+      "Tăng số buổi họp để nhắc lại yêu cầu đạt chỉ tiêu.",
+      "Chỉ rõ số liệu chưa đạt, tìm nguyên nhân và thống nhất biện pháp.",
+      "Tăng chỉ tiêu tháng sau để tạo áp lực tích cực.",
+      "Khen thưởng người đứng đầu dù kết quả chung chưa đạt."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 108,
+    "id": "627360907",
+    "question": "Một cửa hàng chỉ được khai trương sau khi hoàn tất giấy phép và chuẩn bị mặt bằng. Quản lý nên lập tiến độ như thế nào?",
+    "options": [
+      "Chọn ngày khai trương trước, sau đó mới kiểm tra điều kiện thực hiện.",
+      "Lập tiến độ mặt bằng riêng, không tính thời gian cấp phép.",
+      "Bắt đầu bán hàng thử trước khi được cấp phép.",
+      "Xác định công việc phải hoàn thành trước và thời điểm khai trương phù hợp."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 109,
+    "id": "627360908",
+    "question": "Một tổ sản xuất mỗi người tự sắp xếp dụng cụ theo thói quen. Sau khi thử nhiều cách, quản lý xác định vị trí đặt dụng cụ giúp giảm thời gian tìm kiếm và hướng dẫn cả tổ áp dụng. Cách làm phản ánh nguyên tắc nào?",
+    "options": [
+      "Chỉ dựa vào thâm niên của công nhân có kinh nghiệm nhất.",
+      "Nghiên cứu thực nghiệm để lựa chọn phương pháp làm việc hợp lý hơn.",
+      "Loại bỏ mọi tiêu chuẩn để khuyến khích sáng tạo cá nhân.",
+      "Giao toàn bộ trách nhiệm cải tiến cho kế toán."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 110,
+    "id": "627360909",
+    "question": "Một người điều hành chuỗi cửa hàng phải quyết định có chuyển từ bán trực tiếp sang mô hình kết hợp trực tuyến hay không. Người này cần đánh giá tác động đến bán hàng, tồn kho, công nghệ và tài chính. Kỹ năng nào đặc biệt quan trọng?",
+    "options": [
+      "Kỹ năng thực hiện một thao tác bán hàng tại quầy.",
+      "Kỹ năng tư duy tổng thể để nhận ra quan hệ giữa các bộ phận và định hướng dài hạn.",
+      "Kỹ năng thay linh kiện máy quét mã vạch.",
+      "Kỹ năng nhập dữ liệu đơn hàng theo mẫu."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 111,
+    "id": "627360910",
+    "question": "Lương, điều kiện an toàn và nơi làm việc của xưởng đã tốt hơn, nhưng nhân viên giỏi vẫn chán vì công việc lặp lại. Theo Herzberg, nên làm gì để tăng động lực?",
+    "options": [
+      "Tăng kiểm tra việc chấp hành giờ vào ca.",
+      "Tăng phụ cấp đi lại dù nhân viên không có nhu cầu.",
+      "Giảm quyền chủ động để mọi người làm việc giống nhau.",
+      "Giao việc có thử thách và ghi nhận những kết quả tốt."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 112,
+    "id": "627360911",
+    "question": "Một quản lý chuẩn bị mở quầy bán mới dựa trên khảo sát khách hàng từ ba năm trước. Hiện lượng khách trong khu vực thay đổi sau khi có tuyến giao thông mới. Trước khi ra quyết định, yếu tố chất lượng thông tin nào cần ưu tiên kiểm tra?",
+    "options": [
+      "Màu sắc và thiết kế của biểu đồ khảo sát.",
+      "Tính cập nhật và mức độ phù hợp của dữ liệu với tình hình hiện tại.",
+      "Số trang của bản báo cáo cũ.",
+      "Chức danh của người trình bày khảo sát."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "originalIndex": 113,
+    "id": "627360912",
+    "question": "Nhân viên được giao phụ trách kho nhưng không được quyền điều phối lịch nhập hàng. Nguy cơ chính là gì?",
+    "options": [
+      "Mục tiêu chiến lược không rõ.",
+      "Tầm hạn quản trị quá rộng.",
+      "Thiếu văn hóa họp hành.",
+      "Trách nhiệm không đi kèm thẩm quyền cần thiết."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 114,
+    "id": "627360913",
+    "question": "Trong cuộc họp, cả nhóm đồng ý với giám đốc dù số liệu cho thấy phương án đó có rủi ro cao. Cách nâng chất lượng quyết định là gì?",
+    "options": [
+      "Bỏ phiếu ngay sau khi giám đốc trình bày ý kiến.",
+      "Chỉ sử dụng thông tin do người đề xuất cung cấp.",
+      "Yêu cầu phản biện bằng số liệu và đánh giá các phương án độc lập.",
+      "Giao quyết định cho người có thâm niên cao nhất trong nhóm."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 115,
+    "id": "627360914",
+    "question": "Một nhà sản xuất liên tục đạt chỉ tiêu nội bộ nhưng mất khách vì nhu cầu thị trường chuyển sang sản phẩm khác. Theo quan điểm tổ chức là hệ thống mở, hoạt động nào cần được tăng cường?",
+    "options": [
+      "Thu thập phản hồi từ khách hàng và thị trường để điều chỉnh sản phẩm, quy trình.",
+      "Chỉ theo dõi số lượng nhân viên đi làm đúng giờ.",
+      "Giữ nguyên danh mục vì chỉ tiêu sản xuất vẫn đạt.",
+      "Ngừng trao đổi thông tin với đối tác bên ngoài."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 116,
+    "id": "627360915",
+    "question": "Đội thiết kế có nhiều chuyên gia và cần tìm ý tưởng cải tiến sản phẩm. Quản lý nên ưu tiên phong cách nào?",
+    "options": [
+      "Khuyến khích tham gia và thảo luận phương án.",
+      "Không đưa ra mục tiêu nào.",
+      "Chỉ giao việc cho một cá nhân.",
+      "Áp đặt mọi chi tiết ngay từ đầu."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "originalIndex": 117,
+    "id": "627360916",
+    "question": "Một xưởng sản xuất đủ 1.000 sản phẩm theo kế hoạch nhưng dùng nguyên liệu nhiều hơn định mức 20%. Nhận xét nào đúng nhất?",
+    "options": [
+      "Xưởng đạt mục tiêu nên chắc chắn có hiệu suất cao.",
+      "Xưởng không đạt mục tiêu sản lượng vì dùng nhiều nguyên liệu.",
+      "Xưởng đạt mục tiêu sản lượng nhưng sử dụng nguyên liệu chưa tiết kiệm.",
+      "Không thể đánh giá vì chưa biết số lao động trong xưởng."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 118,
+    "id": "627360917",
+    "question": "Công ty muốn khuyến khích sáng tạo nhưng chỉ thưởng theo doanh số nên nhân viên ít đề xuất cải tiến. Giải pháp nào phù hợp nhất?",
+    "options": [
+      "Thưởng như nhau cho tất cả ý tưởng, dù không được đánh giá.",
+      "Chỉ ghi nhận ý tưởng mang lại doanh thu ngay trong tháng.",
+      "Đánh giá cả thử nghiệm có kiểm soát và kết quả học hỏi từ cải tiến.",
+      "Tổ chức thêm cuộc thi ý tưởng nhưng giữ nguyên tiêu chí thưởng."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "originalIndex": 119,
+    "id": "627360918",
+    "question": "Một cơ quan dùng quy trình tiếp nhận hồ sơ như nhau cho mọi người nhưng nhân viên không được phép xử lý trường hợp khẩn cấp đã có chứng cứ đầy đủ, dù quy định cho phép ngoại lệ. Biện pháp nào giữ ưu điểm của thủ tục chuẩn mà hạn chế sự cứng nhắc?",
+    "options": [
+      "Bỏ toàn bộ quy tắc, giao nhân viên tự giải quyết tùy ý.",
+      "Chỉ nhận hồ sơ của người có quan hệ quen biết để xử lý nhanh.",
+      "Từ chối mọi trường hợp ngoài lịch thông thường dù có cơ chế ngoại lệ.",
+      "Duy trì tiêu chí minh bạch, đồng thời quy định rõ thẩm quyền và điều kiện xử lý ngoại lệ."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "originalIndex": 120,
+    "id": "627360919",
+    "question": "Giá nguyên liệu nhập khẩu tăng do tỷ giá thay đổi. Doanh nghiệp đang chịu tác động trực tiếp từ yếu tố nào?",
+    "options": [
+      "Cơ cấu tổ chức.",
+      "Văn hóa nội bộ.",
+      "Quy trình kiểm tra nội bộ.",
+      "Môi trường kinh tế vĩ mô."
+    ],
+    "correctIndex": 3
+  }
+];
+
+    const STORAGE_KEY = 'qth_120_exam_state_v1';
+    const THEME_KEY = 'qth_120_theme_v1';
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    // =========================================================================
+    // THUẬT TOÁN XÁO TRỘN FISHER-YATES CHUẨN
+    // =========================================================================
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildShuffledQuiz() {
+      const shuffledQs = fisherYatesShuffle(RAW_QUESTIONS);
+      return shuffledQs.map((q) => {
+        const taggedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correctIndex
+        }));
+        return {
+          id: q.id,
+          originalIndex: q.originalIndex,
+          question: q.question,
+          options: fisherYatesShuffle(taggedOptions)
+        };
+      });
+    }
+
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG
+    // =========================================================================
+    let state = {
+      quiz: [],
+      answers: {},      // { [questionId]: selectedOptionIndex (0..3) }
+      flagged: {},      // { [questionId]: true }
+      submitted: false,
+      elapsedSeconds: 0,
+      viewMode: 'list', // 'list' | 'focus'
+      focusIndex: 0,
+      filter: 'all'     // 'all' | 'unanswered' | 'flagged' | 'correct' | 'wrong'
+    };
+
+    let timerInterval = null;
+    let modalAction = null;
+
+    // DOM refs
+    const elQuestionList = document.getElementById('questionList');
+    const elPaletteGrid = document.getElementById('paletteGrid');
+    const elPaletteLegend = document.getElementById('paletteLegend');
+    const elFilterChips = document.getElementById('filterChips');
+    const elHeaderProgress = document.getElementById('headerProgress');
+    const elHeaderTimer = document.getElementById('headerTimer');
+    const elProgressBar = document.getElementById('progressBar');
+    const elResultCard = document.getElementById('resultCard');
+    const elFocusNav = document.getElementById('focusNav');
+    const elSidebar = document.getElementById('sidebar');
+    const elDrawerOverlay = document.getElementById('drawerOverlay');
+    const elModal = document.getElementById('confirmModal');
+    const elToast = document.getElementById('toast');
+
+    // =========================================================================
+    // LƯU & KHÔI PHỤC LOCALSTORAGE
+    // =========================================================================
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Bỏ qua nếu trình duyệt chặn storage
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.quiz) && parsed.quiz.length === RAW_QUESTIONS.length) {
+          state = {
+            quiz: parsed.quiz,
+            answers: parsed.answers || {},
+            flagged: parsed.flagged || {},
+            submitted: Boolean(parsed.submitted),
+            elapsedSeconds: Number(parsed.elapsedSeconds) || 0,
+            viewMode: parsed.viewMode === 'focus' ? 'focus' : 'list',
+            focusIndex: Math.min(Math.max(0, Number(parsed.focusIndex) || 0), RAW_QUESTIONS.length - 1),
+            filter: parsed.filter || 'all'
+          };
+          return true;
+        }
+      } catch (e) {
+        return false;
+      }
+      return false;
+    }
+
+    // =========================================================================
+    // TIỆN ÍCH HIỂN THỊ
+    // =========================================================================
+    function formatTime(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      return h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      elToast.textContent = msg;
+      elToast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => elToast.classList.remove('show'), 2400);
+    }
+
+    function getQuestionStatus(q) {
+      const sel = state.answers[q.id];
+      if (sel === undefined) return 'unanswered';
+      return q.options[sel] && q.options[sel].isCorrect ? 'correct' : 'wrong';
+    }
+
+    function computeStats() {
+      let answered = 0, correct = 0, wrong = 0, unanswered = 0, flagged = 0;
+      for (const q of state.quiz) {
+        if (state.flagged[q.id]) flagged++;
+        const sel = state.answers[q.id];
+        if (sel === undefined) {
+          unanswered++;
+        } else {
+          answered++;
+          if (q.options[sel] && q.options[sel].isCorrect) correct++;
+          else wrong++;
+        }
+      }
+      return { total: state.quiz.length, answered, correct, wrong, unanswered, flagged };
+    }
+
+    // =========================================================================
+    // ĐỒNG HỒ ĐẾM GIỜ
+    // =========================================================================
+    function startTimer() {
+      stopTimer();
+      elHeaderTimer.textContent = formatTime(state.elapsedSeconds);
+      if (state.submitted) return;
+      timerInterval = setInterval(() => {
+        state.elapsedSeconds += 1;
+        elHeaderTimer.textContent = formatTime(state.elapsedSeconds);
+        if (state.elapsedSeconds % 5 === 0) saveState();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    // =========================================================================
+    // RENDER GIAO DIỆN
+    // =========================================================================
+    function updateHeaderAndButtons() {
+      const stats = computeStats();
+      elHeaderProgress.textContent = `${stats.answered} / ${stats.total}`;
+      elProgressBar.style.width = `${(stats.answered / stats.total) * 100}%`;
+      elHeaderTimer.textContent = formatTime(state.elapsedSeconds);
+
+      const submitDisabled = state.submitted;
+      document.getElementById('headerSubmitBtn').style.display = submitDisabled ? 'none' : 'inline-flex';
+      document.getElementById('sidebarSubmitBtn').style.display = submitDisabled ? 'none' : 'inline-flex';
+
+      document.getElementById('modeListBtn').classList.toggle('active', state.viewMode === 'list');
+      document.getElementById('modeFocusBtn').classList.toggle('active', state.viewMode === 'focus');
+    }
+
+    function renderFilterChips() {
+      const stats = computeStats();
+      const chips = state.submitted
+        ? [
+            { key: 'all', label: `Tất cả (${stats.total})`, cls: '' },
+            { key: 'correct', label: `Đúng (${stats.correct})`, cls: 'chip-correct' },
+            { key: 'wrong', label: `Sai (${stats.wrong})`, cls: 'chip-wrong' },
+            { key: 'unanswered', label: `Chưa làm (${stats.unanswered})`, cls: '' }
+          ]
+        : [
+            { key: 'all', label: `Tất cả (${stats.total})`, cls: '' },
+            { key: 'unanswered', label: `Chưa làm (${stats.unanswered})`, cls: '' },
+            { key: 'flagged', label: `Đánh dấu (${stats.flagged})`, cls: '' }
+          ];
+
+      if (!chips.some(c => c.key === state.filter)) {
+        state.filter = 'all';
+      }
+
+      elFilterChips.innerHTML = chips.map(c => `
+        <button type="button" class="chip ${c.cls} ${state.filter === c.key ? 'active' : ''}" data-filter="${c.key}">
+          ${c.label}
+        </button>
+      `).join('');
+    }
+
+    function renderResultCard() {
+      if (!state.submitted) {
+        elResultCard.classList.remove('visible');
+        return;
+      }
+      const stats = computeStats();
+      const scoreTen = ((stats.correct / stats.total) * 10).toFixed(2);
+      const percent = Math.round((stats.correct / stats.total) * 100);
+
+      document.getElementById('scoreTen').textContent = scoreTen;
+      document.getElementById('statCorrect').textContent = stats.correct;
+      document.getElementById('statWrong').textContent = stats.wrong;
+      document.getElementById('statUnanswered').textContent = stats.unanswered;
+      document.getElementById('statPercent').textContent = `${percent}%`;
+      document.getElementById('statTime').textContent = formatTime(state.elapsedSeconds);
+
+      const ring = document.getElementById('scoreRing');
+      ring.className = 'score-ring';
+      let rank = '', msg = '';
+      if (percent >= 90) {
+        ring.classList.add('excellent');
+        rank = 'Xuất sắc! Nắm rất vững kiến thức';
+        msg = `Bạn trả lời đúng ${stats.correct}/${stats.total} câu. Sẵn sàng bước vào phòng thi!`;
+      } else if (percent >= 75) {
+        ring.classList.add('good');
+        rank = 'Khá giỏi! Kết quả rất tích cực';
+        msg = `Bạn trả lời đúng ${stats.correct}/${stats.total} câu. Hãy lọc nhanh các câu sai để củng cố thêm.`;
+      } else if (percent >= 50) {
+        ring.classList.add('average');
+        rank = 'Đạt yêu cầu · Cần ôn thêm';
+        msg = `Bạn trả lời đúng ${stats.correct}/${stats.total} câu. Xem lại các câu sai bên dưới rồi xáo đề làm lại nhé.`;
+      } else {
+        ring.classList.add('low');
+        rank = 'Cần ôn tập kỹ hơn';
+        msg = `Bạn mới đúng ${stats.correct}/${stats.total} câu. Hãy đọc kỹ đáp án đúng ở chế độ xem lại trước khi thử lượt mới.`;
+      }
+
+      document.getElementById('resultRank').textContent = rank;
+      document.getElementById('resultMessage').textContent = msg;
+      elResultCard.classList.add('visible');
+    }
+
+    function getFilteredIndices() {
+      const indices = [];
+      state.quiz.forEach((q, idx) => {
+        if (state.filter === 'all') {
+          indices.push(idx);
+        } else if (state.filter === 'unanswered') {
+          if (state.answers[q.id] === undefined) indices.push(idx);
+        } else if (state.filter === 'flagged') {
+          if (state.flagged[q.id]) indices.push(idx);
+        } else if (state.filter === 'correct') {
+          if (getQuestionStatus(q) === 'correct') indices.push(idx);
+        } else if (state.filter === 'wrong') {
+          if (getQuestionStatus(q) === 'wrong') indices.push(idx);
+        }
+      });
+      return indices;
+    }
+
+    function buildQuestionCardHTML(q, displayIdx) {
+      const selected = state.answers[q.id];
+      const isFlagged = Boolean(state.flagged[q.id]);
+      const status = state.submitted ? getQuestionStatus(q) : null;
+
+      let cardClass = 'q-card';
+      if (isFlagged && !state.submitted) cardClass += ' is-flagged';
+      if (state.submitted) cardClass += ` review-${status}`;
+
+      let statusBadge = '';
+      if (state.submitted) {
+        if (status === 'correct') statusBadge = '<span class="status-tag correct">✓ Chính xác</span>';
+        else if (status === 'wrong') statusBadge = '<span class="status-tag wrong">✕ Sai</span>';
+        else statusBadge = '<span class="status-tag unanswered">Chưa trả lời</span>';
+      }
+
+      const optionsHTML = q.options.map((opt, optIdx) => {
+        let optClass = 'opt-item';
+        let marker = '';
+        if (state.submitted) {
+          optClass += ' locked';
+          if (opt.isCorrect) {
+            optClass += ' opt-correct';
+            marker = selected === optIdx
+              ? '<span class="opt-marker">Bạn chọn đúng</span>'
+              : '<span class="opt-marker">Đáp án đúng</span>';
+          } else if (selected === optIdx) {
+            optClass += ' opt-wrong';
+            marker = '<span class="opt-marker">Bạn chọn</span>';
+          }
+        } else if (selected === optIdx) {
+          optClass += ' selected';
+        }
+
+        return `
+          <button type="button" class="${optClass}" data-qid="${q.id}" data-opt="${optIdx}" ${state.submitted ? 'disabled' : ''}>
+            <span class="opt-letter">${LETTERS[optIdx]}</span>
+            <span class="opt-text">${escapeHtml(opt.text)}</span>
+            ${marker}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <article class="${cardClass}" id="q-card-${displayIdx}" data-index="${displayIdx}">
+          <div class="q-header">
+            <div class="q-meta">
+              <span class="q-badge">Câu ${displayIdx + 1}</span>
+              <span class="q-id-tag" title="Mã câu hỏi gốc trong tài liệu">ID:${q.id}${state.submitted ? ` · Gốc #${q.originalIndex}` : ''}</span>
+              ${statusBadge}
+            </div>
+            <button type="button" class="flag-btn ${isFlagged ? 'active' : ''}" data-flag="${q.id}" title="Đánh dấu xem lại">
+              <svg viewBox="0 0 24 24" fill="${isFlagged ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              ${isFlagged ? 'Đã đánh dấu' : 'Đánh dấu'}
+            </button>
+          </div>
+          <div class="q-text">${escapeHtml(q.question)}</div>
+          <div class="options-grid">
+            ${optionsHTML}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderQuestions() {
+      const filteredIndices = getFilteredIndices();
+
+      if (filteredIndices.length === 0) {
+        elQuestionList.innerHTML = `
+          <div class="empty-state">
+            <p style="font-weight:600; color:var(--text-main); margin-bottom:6px;">Không có câu hỏi nào khớp bộ lọc hiện tại.</p>
+            <p style="font-size:14px;">Chọn "Tất cả" để xem lại toàn bộ 120 câu hỏi.</p>
+          </div>
+        `;
+        elFocusNav.style.display = 'none';
+        return;
+      }
+
+      if (state.viewMode === 'focus') {
+        if (!filteredIndices.includes(state.focusIndex)) {
+          state.focusIndex = filteredIndices[0];
+        }
+        const posInFiltered = filteredIndices.indexOf(state.focusIndex);
+        const q = state.quiz[state.focusIndex];
+        elQuestionList.innerHTML = buildQuestionCardHTML(q, state.focusIndex);
+        elFocusNav.style.display = 'flex';
+        document.getElementById('prevQBtn').disabled = posInFiltered <= 0;
+        document.getElementById('nextQBtn').disabled = posInFiltered >= filteredIndices.length - 1;
+      } else {
+        elQuestionList.innerHTML = filteredIndices
+          .map(idx => buildQuestionCardHTML(state.quiz[idx], idx))
+          .join('');
+        elFocusNav.style.display = 'none';
+      }
+    }
+
+    function renderPalette() {
+      if (state.submitted) {
+        elPaletteLegend.innerHTML = `
+          <div class="legend-item"><span class="legend-dot" style="background:var(--success)"></span>Đúng</div>
+          <div class="legend-item"><span class="legend-dot" style="background:var(--danger)"></span>Sai</div>
+          <div class="legend-item"><span class="legend-dot" style="background:var(--bg-subtle); border:1px solid var(--border-strong)"></span>Chưa làm</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#F59E0B; border-radius:50%"></span>Đánh dấu</div>
+        `;
+      } else {
+        elPaletteLegend.innerHTML = `
+          <div class="legend-item"><span class="legend-dot" style="background:#1D4ED8"></span>Đã chọn</div>
+          <div class="legend-item"><span class="legend-dot" style="background:var(--bg-subtle); border:1px solid var(--border-strong)"></span>Chưa làm</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#F59E0B; border-radius:50%"></span>Đánh dấu</div>
+        `;
+      }
+
+      elPaletteGrid.innerHTML = state.quiz.map((q, idx) => {
+        let cls = 'p-cell';
+        if (state.viewMode === 'focus' && state.focusIndex === idx) cls += ' current';
+        if (state.flagged[q.id]) cls += ' flagged';
+        if (state.submitted) {
+          const st = getQuestionStatus(q);
+          if (st === 'correct') cls += ' p-correct';
+          else if (st === 'wrong') cls += ' p-wrong';
+        } else if (state.answers[q.id] !== undefined) {
+          cls += ' answered';
+        }
+        return `<button type="button" class="${cls}" data-jump="${idx}">${idx + 1}</button>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      updateHeaderAndButtons();
+      renderResultCard();
+      renderFilterChips();
+      renderQuestions();
+      renderPalette();
+    }
+
+    // =========================================================================
+    // TƯƠNG TÁC NGƯỜI DÙNG
+    // =========================================================================
+    function handleSelectOption(qid, optIdx) {
+      if (state.submitted) return;
+      state.answers[qid] = optIdx;
+      saveState();
+      updateHeaderAndButtons();
+      renderFilterChips();
+      renderPalette();
+
+      // Cập nhật trực tiếp trên card hiện tại để không bị giật cuộn
+      const buttons = elQuestionList.querySelectorAll(`.opt-item[data-qid="${qid}"]`);
+      buttons.forEach(btn => {
+        btn.classList.toggle('selected', Number(btn.dataset.opt) === optIdx);
+      });
+    }
+
+    function handleToggleFlag(qid) {
+      if (state.flagged[qid]) delete state.flagged[qid];
+      else state.flagged[qid] = true;
+      saveState();
+      renderFilterChips();
+      renderPalette();
+      if (state.filter === 'flagged') {
+        renderQuestions();
+      } else {
+        const btn = elQuestionList.querySelector(`.flag-btn[data-flag="${qid}"]`);
+        if (btn) {
+          const active = Boolean(state.flagged[qid]);
+          btn.classList.toggle('active', active);
+          btn.innerHTML = `
+            <svg viewBox="0 0 24 24" fill="${active ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+            ${active ? 'Đã đánh dấu' : 'Đánh dấu'}
+          `;
+          const card = btn.closest('.q-card');
+          if (card && !state.submitted) card.classList.toggle('is-flagged', active);
+        }
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      closeDrawer();
+      if (state.filter !== 'all') {
+        const filtered = getFilteredIndices();
+        if (!filtered.includes(idx)) {
+          state.filter = 'all';
+          renderFilterChips();
+          renderQuestions();
+        }
+      }
+      if (state.viewMode === 'focus') {
+        state.focusIndex = idx;
+        saveState();
+        renderQuestions();
+        renderPalette();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const card = document.getElementById(`q-card-${idx}`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function openSubmitModal() {
+      const stats = computeStats();
+      document.getElementById('modalTitle').textContent = 'Xác nhận nộp bài';
+      document.getElementById('modalDesc').textContent = stats.unanswered > 0
+        ? `Bạn vẫn còn ${stats.unanswered} câu chưa chọn đáp án. Sau khi nộp bài, hệ thống sẽ chấm điểm và khóa chỉnh sửa.`
+        : 'Bạn đã hoàn thành đầy đủ cả 120 câu hỏi! Nhấn xác nhận để hệ thống chấm điểm ngay.';
+      document.getElementById('modalSummary').innerHTML = `
+        <div class="modal-summary-row"><span>Tổng số câu:</span><strong>${stats.total} câu</strong></div>
+        <div class="modal-summary-row"><span>Đã trả lời:</span><strong style="color:var(--primary-light)">${stats.answered} câu</strong></div>
+        <div class="modal-summary-row"><span>Chưa trả lời:</span><strong style="color:${stats.unanswered > 0 ? 'var(--danger)' : 'var(--success)'}">${stats.unanswered} câu</strong></div>
+        <div class="modal-summary-row"><span>Đang đánh dấu:</span><strong style="color:var(--warning)">${stats.flagged} câu</strong></div>
+      `;
+      document.getElementById('modalConfirmBtn').textContent = 'Nộp bài ngay';
+      modalAction = confirmSubmit;
+      elModal.classList.add('open');
+    }
+
+    function openResetModal() {
+      document.getElementById('modalTitle').textContent = 'Làm lại & Xáo trộn đề mới';
+      document.getElementById('modalDesc').textContent =
+        'Hệ thống sẽ xóa tiến độ hiện tại, xáo trộn lại toàn bộ thứ tự 120 câu hỏi và vị trí 4 đáp án A, B, C, D. Bạn có muốn tiếp tục?';
+      document.getElementById('modalSummary').innerHTML = `
+        <div class="modal-summary-row"><span>Bộ câu hỏi:</span><strong>120 câu Quản trị học (giữ nguyên nội dung chuẩn)</strong></div>
+        <div class="modal-summary-row"><span>Chế độ xáo trộn:</span><strong>Xáo câu hỏi + Xáo đáp án A, B, C, D</strong></div>
+      `;
+      document.getElementById('modalConfirmBtn').textContent = 'Xáo đề & Bắt đầu mới';
+      modalAction = resetAndShuffle;
+      elModal.classList.add('open');
+    }
+
+    function closeModal() {
+      elModal.classList.remove('open');
+      modalAction = null;
+    }
+
+    function confirmSubmit() {
+      closeModal();
+      closeDrawer();
+      state.submitted = true;
+      state.filter = 'all';
+      stopTimer();
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Đã nộp bài và chấm điểm hoàn tất!');
+    }
+
+    function resetAndShuffle() {
+      closeModal();
+      closeDrawer();
+      state = {
+        quiz: buildShuffledQuiz(),
+        answers: {},
+        flagged: {},
+        submitted: false,
+        elapsedSeconds: 0,
+        viewMode: state.viewMode,
+        focusIndex: 0,
+        filter: 'all'
+      };
+      saveState();
+      renderAll();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Đã xáo trộn 120 câu hỏi & đáp án mới!');
+    }
+
+    // Drawer mobile
+    function openDrawer() {
+      elSidebar.classList.add('open');
+      elDrawerOverlay.classList.add('open');
+    }
+
+    function closeDrawer() {
+      elSidebar.classList.remove('open');
+      elDrawerOverlay.classList.remove('open');
+    }
+
+    // Theme
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem(THEME_KEY, theme);
+      const icon = document.getElementById('themeIcon');
+      if (theme === 'dark') {
+        icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+      } else {
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>';
+      }
+    }
+
+    // =========================================================================
+    // GẮN SỰ KIỆN
+    // =========================================================================
+    elQuestionList.addEventListener('click', (e) => {
+      const optBtn = e.target.closest('.opt-item');
+      if (optBtn && !optBtn.disabled) {
+        handleSelectOption(optBtn.dataset.qid, Number(optBtn.dataset.opt));
+        return;
+      }
+      const flagBtn = e.target.closest('.flag-btn');
+      if (flagBtn) {
+        handleToggleFlag(flagBtn.dataset.flag);
+      }
+    });
+
+    elPaletteGrid.addEventListener('click', (e) => {
+      const cell = e.target.closest('.p-cell');
+      if (cell) jumpToQuestion(Number(cell.dataset.jump));
+    });
+
+    elFilterChips.addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      state.filter = chip.dataset.filter;
+      saveState();
+      renderFilterChips();
+      renderQuestions();
+    });
+
+    document.getElementById('modeListBtn').addEventListener('click', () => {
+      state.viewMode = 'list';
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('modeFocusBtn').addEventListener('click', () => {
+      state.viewMode = 'focus';
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('prevQBtn').addEventListener('click', () => {
+      const filtered = getFilteredIndices();
+      const pos = filtered.indexOf(state.focusIndex);
+      if (pos > 0) {
+        state.focusIndex = filtered[pos - 1];
+        saveState();
+        renderQuestions();
+        renderPalette();
+      }
+    });
+
+    document.getElementById('nextQBtn').addEventListener('click', () => {
+      const filtered = getFilteredIndices();
+      const pos = filtered.indexOf(state.focusIndex);
+      if (pos >= 0 && pos < filtered.length - 1) {
+        state.focusIndex = filtered[pos + 1];
+        saveState();
+        renderQuestions();
+        renderPalette();
+      }
+    });
+
+    // Phím tắt cho chế độ Từng câu
+    document.addEventListener('keydown', (e) => {
+      if (elModal.classList.contains('open')) {
+        if (e.key === 'Escape') closeModal();
+        return;
+      }
+      if (state.viewMode !== 'focus') return;
+      if (e.key === 'ArrowRight') {
+        document.getElementById('nextQBtn').click();
+      } else if (e.key === 'ArrowLeft') {
+        document.getElementById('prevQBtn').click();
+      } else if (!state.submitted) {
+        const keyMap = { 'a': 0, 'b': 1, 'c': 2, 'd': 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+        const idx = keyMap[e.key.toLowerCase()];
+        if (idx !== undefined && state.quiz[state.focusIndex]) {
+          handleSelectOption(state.quiz[state.focusIndex].id, idx);
+        }
+      }
+    });
+
+    document.getElementById('headerSubmitBtn').addEventListener('click', openSubmitModal);
+    document.getElementById('sidebarSubmitBtn').addEventListener('click', openSubmitModal);
+    document.getElementById('headerShuffleBtn').addEventListener('click', openResetModal);
+    document.getElementById('sidebarShuffleBtn').addEventListener('click', openResetModal);
+    document.getElementById('resultRetryBtn').addEventListener('click', openResetModal);
+
+    document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+    document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+      if (typeof modalAction === 'function') modalAction();
+    });
+    elModal.addEventListener('click', (e) => {
+      if (e.target === elModal) closeModal();
+    });
+
+    document.getElementById('openPaletteBtn').addEventListener('click', openDrawer);
+    document.getElementById('closePaletteBtn').addEventListener('click', closeDrawer);
+    elDrawerOverlay.addEventListener('click', closeDrawer);
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+    });
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // =========================================================================
+    // KHỞI TẠO
+    // =========================================================================
+    (function init() {
+      const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+      applyTheme(savedTheme);
+
+      if (!loadState()) {
+        state.quiz = buildShuffledQuiz();
+        saveState();
+      }
+      renderAll();
+      startTimer();
+    })();
+  </script>
+</body>
+</html>
